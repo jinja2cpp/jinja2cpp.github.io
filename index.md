@@ -37,7 +37,7 @@ This project was inspired by [Jinja2CppLight](https://github.com/hughperkins/Jin
 - Rich error reporting;
 - Shared template enironment with templates cache support.
 
-[View it on GitHub](https://github.com/jinja2cpp/Jinja2Cpp){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 } [View it on Conan](https://bintray.com/conan/conan-center/jinja2cpp%3A_){: .btn .fs-5 .mb-4 .mb-md-0 }
+[View it on GitHub](https://github.com/jinja2cpp/Jinja2Cpp){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 } [View it on Conan](https://conan.io/center/jinja2cpp){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 ---
 
@@ -75,5 +75,4 @@ email, or any other method with the owners of this repository before making a ch
 - Thanks to [**martinmoene**](https://github.com/martinmoene) for perfectly implemented xxx-lite libraries.
 - Thanks to [**vitaut**](https://github.com/vitaut) for the amazing text formatting library.
 - Thanks to [**martinus**](https://github.com/martinus) for the fast hash maps implementation.
-- File [include/jinja2cpp/value_ptr.hpp](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/include/jinja2cpp/value_ptr.hpp) Copyright © 2017-2019 by [**Martin Moene**](https://github.com/martinmoene)
 - File [src/lexertk.h](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/src/lexertk.h) Originally copyright © 2001 by Arash Partow
