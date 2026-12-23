@@ -6,7 +6,7 @@ description: "Powerful text template engine for your C++ project!"
 permalink: /
 ---
 
-<div align="center"><img width="200" src="https://avatars0.githubusercontent.com/u/49841676?s=200&v=4"></div>
+<div align="center"><img width="200" alt="Jinja2C++ logo" src="https://avatars0.githubusercontent.com/u/49841676?s=200&v=4"></div>
 
 ---
 
@@ -26,7 +26,7 @@ This project was inspired by [Jinja2CppLight](https://github.com/hughperkins/Jin
 - Library supports C++14/17/20;
 - Supports mainstream compilers (Visual C++, gcc, clang);
 - Easy-to-use interface/Great UI;
-- Conformance to [Jinja2 specification](http://jinja.pocoo.org/docs/2.10/);
+- Conformance to [Jinja2 specification](https://jinja.palletsprojects.com/en/3.1.x/);
 - Partial support for both narrow- and wide-character strings both for templates and parameters;
 - Built-in reflection for C++ types and popular json libraries ([nlohmann]( https://github.com/nlohmann/json) and [rapid](https://github.com/Tencent/rapidjson));
 - Powerful full-featured Jinja2 expressions with filtering (via '\|' operator) and 'if'-expressions;

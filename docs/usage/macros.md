@@ -67,7 +67,7 @@ inline {{ resultType }} {{ methodName }}({{ methodParams | join(', ') }} )
 ```
 {% endraw %}
 
-Here is an `InlineMacro` which just describe the inline method definition skeleton. This macro doesn't contain the actual method body. Instead of this it calls `caller` special function. This function invokes the special **callback** macro which is a body of `call` statement. And this macro can have parameters as well. More detailed this mechanics described in the [Jinja2 documentation](http://jinja.pocoo.org/docs/2.10/templates/#macros).
+Here is an `InlineMacro` which just describe the inline method definition skeleton. This macro doesn't contain the actual method body. Instead of this it calls `caller` special function. This function invokes the special **callback** macro which is a body of `call` statement. And this macro can have parameters as well. More detailed this mechanics described in the [Jinja2 documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/#macros).
 
 ## 'applymacro' filter
 

@@ -1,0 +1,21 @@
+<button type="button" class="btn theme-toggle js-theme-toggle" hidden></button>
+<script>
+  (function () {
+    var button = document.querySelector('.js-theme-toggle');
+    function label() {
+      button.textContent = jtd.getTheme() === 'light' ? 'Dark theme' : 'Light theme';
+    }
+    window.addEventListener('DOMContentLoaded', function () {
+      /* The default stylesheet is the dark scheme under another name. */
+      if (jtd.getTheme() === 'default') jtd.setTheme('dark');
+      label();
+      button.hidden = false;
+      button.addEventListener('click', function () {
+        var theme = jtd.getTheme() === 'light' ? 'dark' : 'light';
+        jtd.setTheme(theme);
+        try { localStorage.setItem('theme', theme); } catch (e) {}
+        label();
+      });
+    });
+  })();
+</script>
