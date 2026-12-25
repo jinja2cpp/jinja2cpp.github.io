@@ -13,6 +13,30 @@ nav_order: 5
 1. TOC
 {:toc}
 
+## Version 2.0 (in development)
+
+2.0 is not released yet. The full list of changes is in the library's
+[CHANGELOG.md](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/CHANGELOG.md), and the
+[migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md) says how
+to update a 1.x project. The main changes:
+
+### Breaking changes
+- C++17 is required; 1.x was the last version to support C++14. CMake 3.23 or newer.
+- Boost is no longer a dependency, and the library's SOVERSION is 2.
+- Values print as Python Jinja2 prints them: `True`/`False`, shortest round-trip floats, and
+  lists, tuples and dicts as `[1, 'a']`, `(1, 2)`, `{'a': 1}` instead of nothing.
+- `None` and undefined are told apart, and using an attribute, item or call of an undefined
+  value is an error, as in Jinja2. `Settings::undefinedPolicy` selects the behaviour.
+- A single trailing newline is removed, as Jinja2 does by default.
+- Macro and `call` bodies resolve names where they are defined, not where they are called.
+- `jinja2::ValuesMap` keeps insertion order, like a Python dict.
+- `Settings` fields use `camelBack` names.
+
+### Changes and improvements
+- Tag delimiters and line statement/comment prefixes are configurable.
+- `TemplateEnv::FromString`, and custom tests with `AddTest`/`RemoveTest`/`FindTest`.
+- `jinja2::Reflect` accepts `nlohmann::ordered_json`.
+
 ## Version 1.3.2
 - Fix empty dict literal parsing
 - Add missing lifetime protection for the `reverse` filter and others
