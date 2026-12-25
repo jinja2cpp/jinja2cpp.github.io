@@ -84,13 +84,13 @@ nav_order: 5
 
 ## Version 0.9.2
 ### Major changes
-- User-defined callables implemented. Now you can define your own callable objects, pass them as input parameters and use them inside templates as regular (global) functions, filters or testers. See details here: [https://jinja2cpp.dev/docs/usage/ud_callables.html](https://jinja2cpp.dev/docs/usage/ud_callables.html)
+- User-defined callables implemented. Now you can define your own callable objects, pass them as input parameters and use them inside templates as regular (global) functions, filters or testers. See details here: [https://jinja2cpp.github.io/docs/usage/ud_callables.html](https://jinja2cpp.github.io/docs/usage/ud_callables.html)
 - Now you can define global (template environment-wide) parameters which are accessible for all templates bound to this environment.
 - `include`, `import` and `from` statements implemented. Now it's possible to include other templates and use macros from other templates.
 - `with` statement implemented
 - `do` statement implemented
 - Sample build projects for various Jinja2C++ usage variants created: [https://github.com/jinja2cpp/examples-build](https://github.com/jinja2cpp/examples-build)
-- Documentation site created for Jinja2C++: [https://jinja2cpp.dev/](https://jinja2cpp.dev/)
+- Documentation site created for Jinja2C++: [https://jinja2cpp.github.io/](https://jinja2cpp.github.io/)
 
 ### Minor changes
 - Render-time error handling added

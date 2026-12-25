@@ -1,0 +1,10 @@
+#!/bin/sh
+# Check the links of the built site in _site/. Pass --external to include other hosts.
+# docs/reference/ is generated Doxygen output and is not checked.
+set -eu
+cd "$(dirname "$0")/.."
+external=--disable-external
+[ "${1:-}" = --external ] && external=--no-disable-external
+LANG=C.UTF-8 exec bundle exec htmlproofer _site "$external" \
+  --swap-urls '^https\://jinja2cpp.github.io:' \
+  --ignore-files '/docs\/reference\//'

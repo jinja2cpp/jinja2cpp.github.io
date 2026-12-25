@@ -1,42 +1,30 @@
+title: "Jinja2C++ project"
+url: "https://jinja2cpp.github.io"
+baseurl: ""
+
+theme: just-the-docs
 plugins:
   - jekyll-redirect-from
-#  - jekyll-github-metadata
 
-# theme: jekyll-theme-slate
-remote_theme: pmarsceill/just-the-docs
-  #theme: just-the-docs
+# Added to Jekyll's default exclude list.
+exclude:
+  - README.md
+  - doxygen/   # Doxygen templates, not pages
+
+# Default scheme; the header button switches between dark and light.
+color_scheme: dark
 
 aux_links:
   "Jinja2C++ on GitHub":
     - "https://github.com/jinja2cpp/Jinja2Cpp"
 
-title: "Jinja2C++ project"
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
-show_downloads: true
-color_scheme: dark
+# Footer "last modified" line, shown on pages that set `last_modified_date`
+last_edit_timestamp: true
+last_edit_time_format: "%b %e %Y at %I:%M %p"
 
-heading_anchor: true
-
-# Footer last edited timestamp
-last_edit_timestamp: true # show or hide edit time - page must have `last_modified_date` defined in the frontmatter
-last_edit_time_format: "%b %e %Y at %I:%M %p" # uses ruby's time format: https://ruby-doc.org/stdlib-2.7.0/libdoc/time/rdoc/Time.html
-
-# Footer "Edit this page on GitHub" link text
-gh_edit_link: true # show or hide edit this page link
+# Footer "Edit this page on GitHub" link
+gh_edit_link: true
 gh_edit_link_text: "Edit this page on GitHub."
-gh_edit_repository: "https://github.com/jinja2cpp/jinja2cpp.github.io" # the github URL for your repo
-gh_edit_branch: "master" # the branch that your docs is served from
-# gh_edit_source: docs # the source that your files originate from
-gh_edit_view_mode: "tree" # "tree" or "edit" if you want the user to jump into the editor immediately
-# github:
-#  repository_url: https://github.com/flexferrum/Jinja2Cpp
-#  zip_url: https://github.com/flexferrum/Jinja2Cpp/archive/0.9.1.zip
-#  tar_url: https://github.com/flexferrum/Jinja2Cpp/archive/0.9.1.tar.gz
-#  releases_url: https://github.com/flexferrum/Jinja2Cpp/releases
-#  issues_url: https://github.com/flexferrum/Jinja2Cpp/issues
-#  is_project_page: true
-#  owner_url: https://github.com/flexferrum
-#  owner_name: Flex Ferrum
-#  project_tagline: Powerful text template engine for your C++ project!
-  
+gh_edit_repository: "https://github.com/jinja2cpp/jinja2cpp.github.io"
+gh_edit_branch: "master"
+gh_edit_view_mode: "tree"

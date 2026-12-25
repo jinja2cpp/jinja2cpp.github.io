@@ -14,7 +14,7 @@ nav_order: 7
 {:toc}
 
 ## Current Jinja2 support
-Currently, Jinja2C++ supports the limited number of Jinja2 features. By the way, Jinja2C++ is planned to be full [jinja2 specification](http://jinja.pocoo.org/docs/2.10/templates/)-conformant. The current support is limited to:
+Currently, Jinja2C++ supports the limited number of Jinja2 features. By the way, Jinja2C++ is planned to be full [jinja2 specification](https://jinja.palletsprojects.com/en/3.1.x/templates/)-conformant. The current support is limited to:
 - expressions. You can use every style of expressions: simple, filtered, conditional, and so on.
 - amost all Jinja2 filters (except of `xmlattr` and `tojson`)
 - big number of testers (**eq, defined, ge, gt, iterable, le, lt, mapping, ne, number, sequence, string, undefined, in, even, odd, lower, upper**)
