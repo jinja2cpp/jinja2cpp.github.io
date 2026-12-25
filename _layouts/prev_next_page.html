@@ -4,35 +4,28 @@ layout: default
 
 {{ content }}
 
-{% assign children_list = site.html_pages | sort:"nav_order" %}
-{% for child in children_list %}
-  {% unless forloop.first or current.parent != page.parent %}
-    {% if cur_page == nil %}
-        {% assign prev_page = current %}
-    {% endif %}
-  {% endunless %}
-  {% unless cur_page == nil %}
-    {% if next_page == nil and child.parent == page.parent %}
-        {% assign next_page = child %}
-    {% endif %}
-  {% endunless %}
-  {% assign current = child %}
-  {% if child.title == page.parent %}
-    {% assign parent_page = child %}
-  {% endif %}
-  {% if child.parent == page.parent and  child.title == page.title %}
-    {% assign cur_page = child %}
-  {% endif %}
-{% endfor %}
+{%- comment -%}
+  Prev / Up / Next among the pages with the same parent, in nav_order. A page of a
+  collection (the 1.x tree in _v1/) looks only at its own collection.
+{%- endcomment -%}
+{%- if page.collection -%}
+  {%- assign nav_pages = site[page.collection] -%}
+{%- else -%}
+  {%- assign nav_pages = site.html_pages -%}
+{%- endif -%}
+{%- assign siblings = nav_pages | where: "parent", page.parent | sort: "nav_order" -%}
+{%- assign parent_page = nav_pages | where: "title", page.parent | first -%}
+{%- assign prev_page = nil -%}
+{%- assign next_page = nil -%}
+{%- for sibling in siblings -%}
+  {%- if sibling.url == page.url -%}
+    {%- assign prev_index = forloop.index0 | minus: 1 -%}
+    {%- if prev_index >= 0 -%}{%- assign prev_page = siblings[prev_index] -%}{%- endif -%}
+    {%- assign next_page = siblings[forloop.index] -%}
+  {%- endif -%}
+{%- endfor -%}
 <p><div align="center">
-{% if prev_page != nil and prev_page.parent == page.parent %}
-    <a href="{{ prev_page.url | absolute_url }}">&lt; Prev</a>
-{% else %}
-    &lt; Prev
-{% endif %} | <a href="{{ parent_page.url | absolute_url }}">Up</a> | 
-{% if next_page != nil and next_page.parent == page.parent %}
-    <a href="{{ next_page.url | absolute_url }}">Next &gt;</a>
-{% else %}
-    Next &gt;
-{% endif %}
+{% if prev_page %}<a href="{{ prev_page.url | relative_url }}">&lt; Prev</a>{% else %}&lt; Prev{% endif %}
+| {% if parent_page %}<a href="{{ parent_page.url | relative_url }}">Up</a>{% else %}Up{% endif %} |
+{% if next_page %}<a href="{{ next_page.url | relative_url }}">Next &gt;</a>{% else %}Next &gt;{% endif %}
 </div></p>
