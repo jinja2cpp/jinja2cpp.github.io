@@ -5,7 +5,7 @@ Sources of <https://jinja2cpp.github.io>, built with Jekyll and the
 
 ## Build and preview
 
-Ruby as in `.ruby-version` (3.3 or newer works locally):
+Ruby as in `.ruby-version` (3.3 or newer works locally; CI uses the pinned one):
 
 ```sh
 bundle install
