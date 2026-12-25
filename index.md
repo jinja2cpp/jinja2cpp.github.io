@@ -30,11 +30,24 @@ for generated code, reports, web pages and LLM chat templates.
 The version selector at the top of every page switches to the same page in the other
 version.
 
-## What changes in 2.0
+## What 2.0 brings
 
-2.0 renders what Python Jinja2 3.1 renders, and rejects what it rejects; the
-[parity summary](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/docs/parity.md) lists the
-remaining differences. It requires C++17 and CMake 3.23 or newer, no longer depends on Boost,
-and changes some behaviour and API on purpose. The [changelog]({{ "/docs/download.html" | relative_url }})
+- **The templates Python Jinja2 renders, rendered the same way.** Over 4,000 templates are
+  rendered by both engines on every pull request; the
+  [compatibility page]({{ "/docs/j2_compatibility.html" | relative_url }}) says what differs.
+- **Safe with templates your users write.** Limits on time, memory and output, a file loader
+  that stays in its folder, and an optional sandbox policy.
+- **LLM chat templates.** Hugging Face chat templates render as `transformers` renders them,
+  with filters against prompt injection through special tokens.
+- **Errors you can act on.** Every load and render returns a result with a stable code, the
+  file, line and column, and Jinja2's message.
+- **Easy to embed.** C++17, no Boost, output to any container, your structs and JSON documents
+  as template data, a C API for other languages, and a Python module.
+- **Fast.** Faster than Python Jinja2 on the library's benchmarks, checked on every pull request.
+
+## What changes for 1.x users
+
+2.0 changes some behaviour and API on purpose: values print as Python prints them, `None`
+and undefined differ, and it requires C++17 and CMake 3.23 or newer. The [changelog]({{ "/docs/download.html" | relative_url }})
 names the changes, and the [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md)
 says how to move a 1.x project. The [roadmap]({{ "/docs/roadmap/" | relative_url }}) says what is left before 2.0 is tagged.

@@ -18,7 +18,29 @@ nav_order: 5
 2.0 is not released yet. The full list of changes is in the library's
 [CHANGELOG.md](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/CHANGELOG.md), and the
 [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md) says how
-to update a 1.x project. The main changes:
+to update a 1.x project. 2.0 is the first release since 1.3.2.
+
+### What's new
+- **Python Jinja2 parity.** Templates render what Python Jinja2 3.1 renders and fail where it
+  fails, with its messages. Over 4,000 templates are rendered by both engines on every pull
+  request ([compatibility](j2_compatibility.html)). New in the language: Python's methods on
+  strings, lists and dicts, `break`/`continue`, `namespace`, the `i18n` extension, autoescape,
+  `required` and `scoped` blocks, `*args`/`**kwargs`, slices, chained comparisons, and the
+  missing filters, tests and globals.
+- **Templates from untrusted users.** Limits on render steps, time, output, memory and value
+  sizes; a file loader confined to its root; an optional sandbox policy.
+- **LLM chat templates.** Hugging Face chat templates render as `transformers` renders them,
+  with prompt filters against special-token injection.
+- **One error contract.** Every load and render returns a result with a stable error code, the
+  place in the template and the original exception ([error reporting](usage/error_reporting.html)).
+- **Embedding API.** Output to any container or sink, modules from C++, custom filters and tests,
+  ownership-aware reflection, integers of any size, and a C API for other languages.
+- **Speed.** Faster than Python Jinja2 on the library's benchmarks, with a performance check on
+  every pull request.
+- **Leaner build.** C++17 floor, no Boost, JSON bindings as optional components, an SBOM in the
+  package, hardening flags on by default.
+- **Python module.** A drop-in for Jinja2's API subset that falls back to Jinja2 for the rest;
+  wheels are not published yet.
 
 ### Breaking changes
 - C++17 is required; 1.x was the last version to support C++14. CMake 3.23 or newer.
