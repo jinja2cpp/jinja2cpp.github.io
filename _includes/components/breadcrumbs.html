@@ -1,11 +1,18 @@
 {%- comment -%}
   Copy of just-the-docs 0.12.0 components/breadcrumbs.html with the version banner on top.
-  Re-copy it when the theme is updated. Task 0240's version selector replaces the banner.
+  Re-copy it when the theme is updated. The version selector is in header_custom.html.
 {%- endcomment -%}
+{%- include version_info.html -%}
 <div class="version-banner" role="note">
-  This site describes <strong>Jinja2C++ 1.x</strong> (latest release 1.3.2). Version 2.0 is not
-  released yet; see its <a href="https://github.com/jinja2cpp/Jinja2Cpp">README</a> and
+  {%- if version_is_1x %}
+  This page describes <strong>Jinja2C++ 1.x</strong> (latest release 1.3.2).
+  Version 2.0 is in development:
+  <a href="{{ version_other_url | relative_url }}">2.x documentation</a>,
   <a href="https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md">migration guide</a>.
+  {%- else %}
+  This page describes <strong>Jinja2C++ 2.x</strong>, which is in development and not released yet.
+  The latest release is 1.3.2: <a href="{{ version_other_url | relative_url }}">1.x documentation</a>.
+  {%- endif %}
 </div>
 {%- comment -%}
   Include as: {%- include components/breadcrumbs.html -%}

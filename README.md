@@ -15,6 +15,24 @@ bin/check-links               # internal links of _site/
 bin/check-links --external    # plus links to other sites
 ```
 
+## Versions
+
+The site serves two versions of the documentation side by side:
+
+- **2.x** (in development) at the root: `index.md` and `docs/`.
+- **1.x**, frozen at release 1.3.2, under `/1.x/`: the Jekyll collection in `_v1/`, with the
+  same file names as the 2.x tree. Edit it only to fix something that misleads a 1.x reader;
+  check such a fix against the library's tag 1.3.2, not master.
+
+`_includes/version_info.html` finds the same page in the other version; the selector in
+`_includes/header_custom.html` and the banner in `_includes/components/breadcrumbs.html` link
+to it, or to that version's home page when there is no such page.
+
+A 2.x page that is not written yet is a stub with `redirect_to` its 1.x page, so the old URL
+(README links, search engines) still opens something. To write the 2.x page, replace the stub's
+front matter and body with the page; the selector picks it up by its URL. The API reference
+under `docs/reference/` is generated in CI (task 0241).
+
 ## Deploy
 
 `.github/workflows/pages.yml` builds and checks every pull request, and deploys

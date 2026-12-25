@@ -2,77 +2,39 @@
 layout: default
 title: Home
 nav_order: 1
-description: "Powerful text template engine for your C++ project!"
+description: "Jinja2C++: the Jinja2 template engine for C++"
 permalink: /
 ---
 
 <div align="center"><img width="200" alt="Jinja2C++ logo" src="https://avatars0.githubusercontent.com/u/49841676?s=200&v=4"></div>
 
----
-
-# Bring the powerful text template engine to your C++ project!
-{: .no_toc }
+# Jinja2C++ 2.x
 {: .fs-9 }
 
-[Jinja2C++](https://github.com/jinja2cpp/Jinja2Cpp) is a modern C++ implementation of the Python's [Jinja2](https://jinja.palletsprojects.com/en/3.0.x/) template engine.  
-This project was inspired by [Jinja2CppLight](https://github.com/hughperkins/Jinja2CppLight) library.  
+A C++17 implementation of the [Jinja2](https://jinja.palletsprojects.com/) template engine,
+for generated code, reports, web pages and LLM chat templates.
 {: .fs-6 .fw-300 }
 
----
-
-## Main features of Jinja2C++:
-{: .no_toc }
-
-- Library supports C++14/17/20;
-- Supports mainstream compilers (Visual C++, gcc, clang);
-- Easy-to-use interface/Great UI;
-- Conformance to [Jinja2 specification](https://jinja.palletsprojects.com/en/3.1.x/);
-- Partial support for both narrow- and wide-character strings both for templates and parameters;
-- Built-in reflection for C++ types and popular json libraries ([nlohmann]( https://github.com/nlohmann/json) and [rapid](https://github.com/Tencent/rapidjson));
-- Powerful full-featured Jinja2 expressions with filtering (via '\|' operator) and 'if'-expressions;
-- Control flow statements ('set', 'filter', 'for', 'if', 'do', 'with');
-- Templates extension ('extends', 'block');
-- Templates reuse ('include', 'import', 'from');
-- Macros ('macro', 'call');
-- Rich error reporting;
-- Shared template enironment with templates cache support.
-
-[View it on GitHub](https://github.com/jinja2cpp/Jinja2Cpp){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 } [View it on Conan](https://conan.io/center/jinja2cpp){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Jinja2C++ on GitHub](https://github.com/jinja2cpp/Jinja2Cpp){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[1.x documentation]({{ "/1.x/" | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 ---
 
-## How to get Jinja2C++
-{: .no_toc }
+## Which version to read
 
-The simplest way: to get the latest conan.io package: [
-jinja2cpp/1.3.2](https://conan.io/center/jinja2cpp)
+| Version | State | Documentation |
+|:--------|:------|:--------------|
+| **2.x** | In development; 2.0 is not released yet | This part of the site is being written. Until a page is here, use the library's [README](https://github.com/jinja2cpp/Jinja2Cpp#readme), [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md) and [docs/](https://github.com/jinja2cpp/Jinja2Cpp/tree/master/docs) |
+| **1.x** | Latest release [1.3.2](https://github.com/jinja2cpp/Jinja2Cpp/releases/tag/1.3.2) | [1.x documentation]({{ "/1.x/" | relative_url }}), kept as it was for 1.3.2 |
 
-Or follow the [build and install instructions](/docs/build_and_install.html)
+The version selector at the top of every page switches to the same page in the other
+version. An old link to a page that has no 2.x version yet opens the 1.x page.
 
----
+## What changes in 2.0
 
-## About the project
-{: .no_toc }
-
-Jinja2C++ is &copy; 2018-{{ "now" | date: "%Y" }} by [Flex Ferrum](https://github.com/flexferrum) and [Ruslan Morozov](https://github.com/rmorozov).
-
-### License
-{: .no_toc }
-
-Jinja2C++ is distributed by a [Mozilla Public License 2.0](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/LICENSE).
-
-### Contributing
-{: .no_toc }
-
-When contributing to this repository, please first discuss the change you wish to make via issue,
-email, or any other method with the owners of this repository before making a change.
-
-### Acknowledgments and copyrights
-{: .no_toc }
-
-- Thanks to authors of original Jinja2 specification for the exceptional work!
-- Thanks to [**manu343726**](https://github.com/Manu343726) for CMake scripts improvement, conan.io packaging and bugs hunting and fixing.
-- Thanks to [**martinmoene**](https://github.com/martinmoene) for perfectly implemented xxx-lite libraries.
-- Thanks to [**vitaut**](https://github.com/vitaut) for the amazing text formatting library.
-- Thanks to [**martinus**](https://github.com/martinus) for the fast hash maps implementation.
-- File [src/lexertk.h](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/src/lexertk.h) Originally copyright © 2001 by Arash Partow
+2.0 renders what Python Jinja2 3.1 renders, and rejects what it rejects; the
+[parity summary](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/docs/parity.md) lists the
+remaining differences. It requires C++17 and CMake 3.23 or newer, no longer depends on Boost,
+and changes some behaviour and API on purpose. The [changelog]({{ "/docs/download.html" | relative_url }})
+names the changes, and the [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md)
+says how to move a 1.x project.

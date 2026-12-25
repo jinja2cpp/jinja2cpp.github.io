@@ -1,0 +1,21 @@
+{%- comment -%}
+  Include as: {%- include version_info.html -%}
+  Sets version_is_1x (the page is in the 1.x tree, _v1/) and version_other_url (the same
+  page in the other version, or that version's home page when it has no such page).
+  A 2.x page that only redirects (redirect_to) does not count as a 2.x page.
+{%- endcomment -%}
+{%- if page.collection == "v1" -%}
+  {%- assign version_is_1x = true -%}
+  {%- assign version_other_path = page.url | remove_first: "/1.x" -%}
+  {%- assign version_other_page = site.html_pages | where: "url", version_other_path
+        | where_exp: "item", "item.redirect_to == nil" | first -%}
+  {%- assign version_other_url = "/" -%}
+{%- else -%}
+  {%- assign version_is_1x = false -%}
+  {%- assign version_other_path = page.url | prepend: "/1.x" -%}
+  {%- assign version_other_page = site.v1 | where: "url", version_other_path | first -%}
+  {%- assign version_other_url = "/1.x/" -%}
+{%- endif -%}
+{%- if version_other_page -%}
+  {%- assign version_other_url = version_other_page.url -%}
+{%- endif -%}

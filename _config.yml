@@ -6,10 +6,29 @@ theme: just-the-docs
 plugins:
   - jekyll-redirect-from
 
+# The 1.x documentation, frozen at release 1.3.2, is the collection in _v1/ and is served
+# under /1.x/. Pages outside it describe 2.x. See README.md.
+collections:
+  v1:
+    output: true
+    permalink: /1.x/:path:output_ext
+
+just_the_docs:
+  collections:
+    v1:
+      name: Jinja2C++ 1.x
+
+defaults:
+  - scope:
+      type: v1
+    values:
+      layout: default
+
 # Added to Jekyll's default exclude list.
 exclude:
   - README.md
   - doxygen/   # Doxygen templates, not pages
+  - bin/       # site maintenance scripts
 
 # Default scheme; the header button switches between dark and light.
 color_scheme: dark
