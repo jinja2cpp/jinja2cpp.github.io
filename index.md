@@ -45,7 +45,7 @@ This project was inspired by [Jinja2CppLight](https://github.com/hughperkins/Jin
 {: .no_toc }
 
 The simplest way: to get the latest conan.io package: [
-jinja2cpp/1.2.1](https://conan.io/center/jinja2cpp)
+jinja2cpp/1.3.2](https://conan.io/center/jinja2cpp)
 
 Or follow the [build and install instructions](/docs/build_and_install.html)
 

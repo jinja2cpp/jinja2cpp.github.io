@@ -48,14 +48,15 @@ struct TypeReflection<EnumDescriptor> : TypeReflected<EnumDescriptor>
     static auto& GetAccessors()
     {
         static std::unordered_map<std::string, FieldAccessor> accessors = {
-            {"name", [](const EnumDescriptor& obj) {return obj.name;}},
+            {"enumName", [](const EnumDescriptor& obj) {return obj.enumName;}},
             {"nsScope", [](const EnumDescriptor& obj) { return obj.nsScope;}},
-            {"items", [](const EnumDescriptor& obj) {return Reflect(obj.items);}},
+            {"items", [](const EnumDescriptor& obj) {return Reflect(obj.enumItems);}},
         };
 
         return accessors;
     }
 };
+}
 ```
 And in this case you need to correspondingly change the template itself and it's invocation:
 {% raw %}
@@ -94,7 +95,7 @@ The render procedure is stateless, so you can perform several renderings simulta
         {"boolTrueValue", true},
     };
 
-    std::string result = tpl.RenderAsString(params);
+    std::string result = tpl.RenderAsString(params).value();
     std::cout << result << std::endl;
 ```
 
@@ -127,6 +128,7 @@ struct TypeReflection<reflection::EnumInfo> : TypeReflected<reflection::EnumInfo
         return accessors;
     }
 };
+}
 
 // ...
     jinja2::ValuesMap params = {

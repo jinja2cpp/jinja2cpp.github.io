@@ -7,12 +7,12 @@ description: "How to quickly start using Jinja2C++"
 
 # Getting started
 
-## How to get Jinja2++
+## How to get Jinja2C++
 
 Get the latest Conan.io package: [
-jinja2cpp/1.2.1](https://conan.io/center/jinja2cpp)
+jinja2cpp/1.3.2](https://conan.io/center/jinja2cpp)
 
-Or download the latest release: [Release 1.2.1](https://github.com/jinja2cpp/Jinja2Cpp/releases/latest)
+Or download the latest release: [Release 1.3.2](https://github.com/jinja2cpp/Jinja2Cpp/releases/latest)
 
 Or:
 - Clone the Jinja2C++ [repository](https://github.com/jinja2cpp/Jinja2Cpp)
@@ -26,7 +26,7 @@ Simple example project with Jinja2C++ usage can be found here: [https://github.c
 Using Jinja2C++ in your code is pretty simple:
 1. Include Jinja2C++ template declaration:
 ```c++
-#include <jinja2/template.h>
+#include <jinja2cpp/template.h>
 ```
 2. Declare the jinja2::Template object:
 ```c++

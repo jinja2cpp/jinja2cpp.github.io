@@ -13,6 +13,26 @@ nav_order: 5
 1. TOC
 {:toc}
 
+## Version 1.3.2
+- Fix empty dict literal parsing
+- Add missing lifetime protection for the `reverse` filter and others
+- Installation rules can be disabled
+- CMake finds only the downloaded RapidJSON
+- Boost dependencies updated
+
+## Version 1.3.1
+### Changes and improvements
+- bump deps versions
+- new JSON binding: Boost.JSON
+- faster template loading: regex parsing moved from `std::regex` to `boost::regex`
+
+### Fixed bugs
+- small fixes across code base
+
+### Breaking changes
+- internal deps are now fetched with CMake FetchContent instead of git submodules
+- the default JSON serializer is now Boost.JSON
+
 ## Version 1.2.1
 
 ### Changes and improvements
@@ -20,7 +40,7 @@ nav_order: 5
 - support modern compilers(up to Clang 12) and standards(C++20)
 - tiny code style cleanup
 
-###Fixed bugs
+### Fixed bugs
 - small fixes across code base
 
 ### Breaking changes

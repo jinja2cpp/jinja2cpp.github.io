@@ -25,10 +25,12 @@ It's difficult to write complex template completely without errors. Missed brace
 - File name and position (1-based line, col) of the error
 - Location description
 
+Note that 1.x writes dictionary literals with `=` (`{'key' = 'value'}`); 2.0 uses `:` as Python Jinja2 does.
+
 For example, this template:
 {% raw %}
 ```
-{{ {'key':,} }}
+{{ {'key'=,} }}
 ```
 {% endraw %}
 
@@ -36,7 +38,7 @@ produces the following error message:
 {% raw %}
 ```
 noname.j2tpl:1:11: error: Expected expression, got: ','
-{{ {'key':,} }}
+{{ {'key'=,} }}
        ---^-------
 ```
 {% endraw %}

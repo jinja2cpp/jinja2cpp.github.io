@@ -14,9 +14,15 @@ nav_order: 7
 {:toc}
 
 ## Current Jinja2 support
+This page describes 1.3.2. Three things behave differently from Python Jinja2 there:
+
+- printing a list, tuple or dict renders nothing;
+- dictionary literals are written `{'key' = 'value'}`;
+- tests that take an argument need parentheses, as in `x is eq(1)`.
+
 Currently, Jinja2C++ supports the limited number of Jinja2 features. By the way, Jinja2C++ is planned to be full [jinja2 specification](https://jinja.palletsprojects.com/en/3.1.x/templates/)-conformant. The current support is limited to:
 - expressions. You can use every style of expressions: simple, filtered, conditional, and so on.
-- amost all Jinja2 filters (except of `xmlattr` and `tojson`)
+- most Jinja2 filters (see the table below)
 - big number of testers (**eq, defined, ge, gt, iterable, le, lt, mapping, ne, number, sequence, string, undefined, in, even, odd, lower, upper**)
 - limited number of functions (**range**, **loop.cycle**)
 - 'if' statement (with 'elif' and 'else' branches)
@@ -72,7 +78,7 @@ Currently, Jinja2C++ supports the limited number of Jinja2 features. By the way,
 | Floating numbers                                         | <span style="color:green">yes</span> | <span style="color:green">yes</span> | <span style="color:green">yes</span>               | <span style="color:green">yes</span> |
 | Lists (`[1, 3, 4]`)                                      | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | Tuples (`(1, "one", 3.14)`)                              | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
-| Dicts (`{'dict': 'of', 'key': 'and', 'value': 'pairs'}`) | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
+| Dicts (`{'dict' = 'of', 'key' = 'value'}`) | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | `True` / `False`                                         | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | `+` operator                                             | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | `-` operator                                             | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
@@ -98,7 +104,7 @@ Currently, Jinja2C++ supports the limited number of Jinja2 features. By the way,
 | attr                                                     | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | batch                                                    | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | capitalize                                               | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
-| center                                                   | <span style="color:red">no</span>    | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
+| center                                                   | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | default                                                  | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:green">yes</span> (as function) | <span style="color:green">yes</span> |
 | dictsort                                                 | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | escape                                                   | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
@@ -130,17 +136,17 @@ Currently, Jinja2C++ supports the limited number of Jinja2 features. By the way,
 | selectattr                                               | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | slice                                                    | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | sort                                                     | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:green">yes</span> (as function) | <span style="color:green">yes</span> |
-| string                                                   | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:green">yes</span> (as function) | <span style="color:green">yes</span> |
-| striptags                                                | <span style="color:red">no</span>    | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
+| string                                                   | <span style="color:red">no</span>    | <span style="color:red">no</span>    | <span style="color:green">yes</span> (as function) | <span style="color:green">yes</span> |
+| striptags                                                | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | sum                                                      | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | title                                                    | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
-| tojson                                                   | <span style="color:red">no</span>    | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
+| tojson                                                   | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | trim                                                     | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | truncate                                                 | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | unique                                                   | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | upper                                                    | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:green">yes</span> (as function) | <span style="color:green">yes</span> |
 | urlencode                                                | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
-| urlize                                                   | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
+| urlize                                                   | <span style="color:red">no</span>    | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | wordcount                                                | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | wordwrap                                                 | <span style="color:green">yes</span> | <span style="color:red">no</span>    | <span style="color:red">no</span>                  | <span style="color:green">yes</span> |
 | **Testers**                                              |                                      |                                      |                                                    |                                      |
