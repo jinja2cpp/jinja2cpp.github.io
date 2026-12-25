@@ -24,11 +24,11 @@ for generated code, reports, web pages and LLM chat templates.
 
 | Version | State | Documentation |
 |:--------|:------|:--------------|
-| **2.x** | In development; 2.0 is not released yet | This part of the site is being written. Until a page is here, use the library's [README](https://github.com/jinja2cpp/Jinja2Cpp#readme), [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md) and [docs/](https://github.com/jinja2cpp/Jinja2Cpp/tree/master/docs) |
+| **2.x** | In development; 2.0 is not released yet | This part of the site: [getting started]({{ "/docs/getting_started.html" | relative_url }}), [usage]({{ "/docs/usage" | relative_url }}), [compatibility]({{ "/docs/j2_compatibility.html" | relative_url }}) and the [roadmap]({{ "/docs/roadmap/" | relative_url }}), checked against the library's master branch |
 | **1.x** | Latest release [1.3.2](https://github.com/jinja2cpp/Jinja2Cpp/releases/tag/1.3.2) | [1.x documentation]({{ "/1.x/" | relative_url }}), kept as it was for 1.3.2 |
 
 The version selector at the top of every page switches to the same page in the other
-version. An old link to a page that has no 2.x version yet opens the 1.x page.
+version.
 
 ## What changes in 2.0
 
@@ -37,4 +37,4 @@ version. An old link to a page that has no 2.x version yet opens the 1.x page.
 remaining differences. It requires C++17 and CMake 3.23 or newer, no longer depends on Boost,
 and changes some behaviour and API on purpose. The [changelog]({{ "/docs/download.html" | relative_url }})
 names the changes, and the [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md)
-says how to move a 1.x project.
+says how to move a 1.x project. The [roadmap]({{ "/docs/roadmap/" | relative_url }}) says what is left before 2.0 is tagged.

@@ -3,3 +3,7 @@
 {%- endif -%}
   <p class="text-small text-grey-dk-100 mb-0">Jinja2C++ is &copy; 2018-{{ "now" | date: "%Y" }} by <a href="https://github.com/flexferrum">Flex Ferrum</a> and <a href="https://github.com/rmorozov">Ruslan Morozov</a>.
 <br>Jinja2C++ is distributed by a <a href="https://github.com/jinja2cpp/Jinja2Cpp/blob/master/LICENSE">Mozilla Public License 2.0</a></p>
+{%- if page.collection != "v1" and content contains "language-cpp" -%}
+  <p class="text-small text-grey-dk-100 mb-0">The C++ examples on this page are compiled and run by this site's CI against Jinja2C++ commit
+<a href="https://github.com/jinja2cpp/Jinja2Cpp/commit/{{ site.data.library.ref }}">{{ site.data.library.short }}</a> ({{ site.data.library.date }}).</p>
+{%- endif -%}
