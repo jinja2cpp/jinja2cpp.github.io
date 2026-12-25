@@ -24,17 +24,31 @@ for generated code, reports, web pages and LLM chat templates.
 
 | Version | State | Documentation |
 |:--------|:------|:--------------|
-| **2.x** | In development; 2.0 is not released yet | This part of the site is being written. Until a page is here, use the library's [README](https://github.com/jinja2cpp/Jinja2Cpp#readme), [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md) and [docs/](https://github.com/jinja2cpp/Jinja2Cpp/tree/master/docs) |
+| **2.x** | In development; 2.0 is not released yet | This part of the site: [getting started]({{ "/docs/getting_started.html" | relative_url }}), [usage]({{ "/docs/usage" | relative_url }}), [compatibility]({{ "/docs/j2_compatibility.html" | relative_url }}) and the [roadmap]({{ "/docs/roadmap/" | relative_url }}), checked against the library's master branch |
 | **1.x** | Latest release [1.3.2](https://github.com/jinja2cpp/Jinja2Cpp/releases/tag/1.3.2) | [1.x documentation]({{ "/1.x/" | relative_url }}), kept as it was for 1.3.2 |
 
 The version selector at the top of every page switches to the same page in the other
-version. An old link to a page that has no 2.x version yet opens the 1.x page.
+version.
 
-## What changes in 2.0
+## What 2.0 brings
 
-2.0 renders what Python Jinja2 3.1 renders, and rejects what it rejects; the
-[parity summary](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/docs/parity.md) lists the
-remaining differences. It requires C++17 and CMake 3.23 or newer, no longer depends on Boost,
-and changes some behaviour and API on purpose. The [changelog]({{ "/docs/download.html" | relative_url }})
+- **The templates Python Jinja2 renders, rendered the same way.** Over 4,000 templates are
+  rendered by both engines on every pull request; the
+  [compatibility page]({{ "/docs/j2_compatibility.html" | relative_url }}) says what differs.
+- **Ready for templates your users write.** Limits on time, memory and output (turn them on with
+  `UntrustedSettings()`), a file loader that stays in its folder, and an optional sandbox policy.
+- **LLM chat templates.** Hugging Face chat templates render as `transformers` renders them,
+  with filters against prompt injection through special tokens.
+- **Errors you can act on.** Every load and render returns a result with a stable code, the
+  file, line and column, and Jinja2's message.
+- **Easy to embed.** C++17, no Boost in the core, output to any container, your structs and JSON
+  documents as template data, and, as options, a C API, integers of any size (with
+  Boost.Multiprecision) and a Python module.
+- **Fast.** Faster than Python Jinja2 on the library's benchmarks, checked on every pull request.
+
+## What changes for 1.x users
+
+2.0 changes some behaviour and API on purpose: values print as Python prints them, `None`
+and undefined differ, and it requires C++17 and CMake 3.23 or newer. The [changelog]({{ "/docs/download.html" | relative_url }})
 names the changes, and the [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md)
-says how to move a 1.x project.
+says how to move a 1.x project. The [roadmap]({{ "/docs/roadmap/" | relative_url }}) says what is left before 2.0 is tagged.

@@ -18,11 +18,37 @@ nav_order: 5
 2.0 is not released yet. The full list of changes is in the library's
 [CHANGELOG.md](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/CHANGELOG.md), and the
 [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md) says how
-to update a 1.x project. The main changes:
+to update a 1.x project. 2.0 is the first release since 1.3.2.
+
+### What's new
+- **Python Jinja2 parity.** Templates render what Python Jinja2 3.1 renders and fail where it
+  fails, with its messages. Over 4,000 templates are rendered by both engines on every pull
+  request ([compatibility](j2_compatibility.html)). New in the language: Python's methods on
+  strings, lists and dicts, `break`/`continue`, `namespace`, the `i18n` extension, autoescape,
+  `required` and `scoped` blocks, `*args`/`**kwargs`, slices, chained comparisons, and the
+  missing filters, tests and globals.
+- **Templates from untrusted users.** Limits on render steps, time, output, memory and value
+  sizes; a file loader confined to its root; an optional sandbox policy.
+- **LLM chat templates.** Hugging Face chat templates render as `transformers` renders them,
+  with prompt filters against special-token injection.
+- **One error contract.** Every load and render returns a result with a stable error code, the
+  place in the template and the original exception ([error reporting](usage/error_reporting.html)).
+- **Embedding API.** Output to any container or sink, modules from C++, custom filters and tests,
+  ownership-aware reflection, and a C API for other languages (opt-in build option).
+- **Integers of any size, opt-in.** Templates print and compare integers of any size; arithmetic
+  past `int64_t` needs a big-integer backend. The library's backend uses Boost.Multiprecision
+  (`-DJINJA2CPP_WITH_BIGINT=boost`); without one, such arithmetic is an error.
+- **Speed.** Faster than Python Jinja2 on the library's benchmarks, with a performance check on
+  every pull request.
+- **Leaner build.** C++17 floor, no Boost in the core library (only the opt-in big-integer
+  backend and Boost.JSON binding use it), JSON bindings as optional components, an SBOM in the
+  package, hardening flags on by default.
+- **Python module.** A drop-in for Jinja2's API subset that falls back to Jinja2 for the rest.
+  It needs CPython 3.12 or later and is built from source: wheels are not published yet.
 
 ### Breaking changes
 - C++17 is required; 1.x was the last version to support C++14. CMake 3.23 or newer.
-- Boost is no longer a dependency, and the library's SOVERSION is 2.
+- Boost is no longer a dependency of the core library.
 - Values print as Python Jinja2 prints them: `True`/`False`, shortest round-trip floats, and
   lists, tuples and dicts as `[1, 'a']`, `(1, 2)`, `{'a': 1}` instead of nothing.
 - `None` and undefined are told apart, and using an attribute, item or call of an undefined
@@ -31,6 +57,18 @@ to update a 1.x project. The main changes:
 - Macro and `call` bodies resolve names where they are defined, not where they are called.
 - `jinja2::ValuesMap` keeps insertion order, like a Python dict.
 - `Settings` fields use `camelBack` names.
+- Template syntax that Jinja2 rejects fails to load: `{'a' = 1}`, `{% raw %}{% macro m %}{% endraw %}` without
+  parentheses, positional arguments after keyword ones.
+- Unknown filters and tests fail at load; a callable passed as a parameter no longer acts as a
+  filter (register it with `AddFilter`).
+- `map`, `select` and the other lazy filters return generators, as in Python: `|last`, `|length`
+  or a subscript of their result is an error; add `|list`.
+- `format` is printf-style only, as in Python.
+- `Load` and `Render` results are `[[nodiscard]]`; out of memory is `std::bad_alloc`.
+- ABI: everything is in the inline namespace `jinja2::v2`, the SOVERSION is 2, and the install
+  layout changed (`lib/cmake/jinja2cpp`, `lib`, `lib/pkgconfig`).
+- 1.x API names (`isString()`, `asString()`, `EmptyValue`) compile, deprecated, until 3.0;
+  `scripts/jinja2cpp_migrate.py` renames them. The RapidJSON binding and the `toxml` filter are gone.
 
 ### Changes and improvements
 - Tag delimiters and line statement/comment prefixes are configurable.
