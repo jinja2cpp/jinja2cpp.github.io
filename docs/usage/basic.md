@@ -78,7 +78,7 @@ And now, the template can be rendered:
 ```c++
 jinja2::Template tpl;
 tpl.Load(enum2StringConvertor);
-std::cout << tpl.RenderAsString(params);
+std::cout << tpl.RenderAsString(params).value();
 ```
 And you will get on the console the conversion function mentioned above!
 

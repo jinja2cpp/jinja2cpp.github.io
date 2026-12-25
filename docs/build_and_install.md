@@ -37,14 +37,14 @@ For testing purposes:
 ## Build and install
 
 ### The simplest case
-In simplest case, if you don't want to understand Jinja2C++ build script internals, you can follow these easy steps. Jinja2C++ library is shipped with all dependencies as a submodules and can use them. So, you have to:
+In simplest case, if you don't want to understand Jinja2C++ build script internals, you can follow these easy steps. The build script downloads the dependencies itself, with CMake FetchContent. So, you have to:
 
-1. Install CMake build system (at least version 3.5)
-2. Clone jinja2cpp repository and update submodules:
+1. Install CMake build system (at least version 3.23)
+2. Clone the jinja2cpp repository at the latest release:
 ```
 > git clone https://github.com/jinja2cpp/Jinja2Cpp.git
 > cd Jinja2Cpp
-> git submodule -q update --init
+> git checkout 1.3.2
 ```
 3. Create build directory:
 ```
@@ -54,23 +54,19 @@ In simplest case, if you don't want to understand Jinja2C++ build script interna
 ```
 > cd .build
 > cmake .. -DCMAKE_INSTALL_PREFIX=<path to install folder> -DJINJA2CPP_DEPS_MODE=internal
+> cmake --build .
+```
+"Path to install folder" here is a path to the folder where you want to install Jinja2Cpp lib. `DJINJA2CPP_DEPS_MODE` define with `internal` value creates the build script which will download the external dependencies.
+5. Install library (if necessary):
+```
 > cmake --build . --target install
-```
-"Path to install folder" here is a path to the folder where you want to install Jinja2Cpp lib. `DJINJA2CPP_DEPS_MODE` define with `internal` value creates the build script which will take external dependencies from the submodules.
-5. Build library:
-```
-> cmake --build .
-```
-6. Install library (if necessary):
-```
-> cmake --build .
 ```
 
 ### Use with conan.io dependency manager
 Jinja2C++ can be used as conan.io package. In this case you should do the following steps:
 
 1. Install conan.io according to the documentation ( https://docs.conan.io/en/latest/installation.html )
-2. Add reference to Jinja2C++ package (`jinja2cpp/1.2.1`) to your conanfile.txt, conanfile.py or CMakeLists.txt. For instance, with usage of `conan-cmake` integration it could be written this way:
+2. Add reference to Jinja2C++ package (`jinja2cpp/1.3.2`) to your conanfile.txt, conanfile.py or CMakeLists.txt. For instance, with usage of `conan-cmake` integration it could be written this way:
 
 ```cmake
 include (../../cmake/conan.cmake)
@@ -79,7 +75,7 @@ if (NOT MSVC)
 endif ()
 
 conan_cmake_run(REQUIRES
-                    jinja2cpp/1.1.0
+                    jinja2cpp/1.3.2
                     gtest/1.7.0@bincrafters/stable
                 BASIC_SETUP
                 ${CONAN_SETTINGS}
@@ -105,7 +101,7 @@ Different projects require follow different ways for dependencies management. In
 
 #### 'internal' mode
 
-In this mode Jinja2C++ will take all necessary dependencies (both for library build and tests build) from the submodules. This mode suitable when your project has no other dependencies or these dependencies aren't shared with Jinja2C++ deps. `cmake` invocation for this mode is quite simple:
+In this mode Jinja2C++ will take all necessary dependencies (both for library build and tests build) by downloading them. This mode suitable when your project has no other dependencies or these dependencies aren't shared with Jinja2C++ deps. `cmake` invocation for this mode is quite simple:
 ```
 > cmake <path_to_jinja2cpp_root> -DCMAKE_BUILD_TYPE=Release -DJINJA2CPP_DEPS_MODE=internal
 ```
@@ -116,7 +112,7 @@ Sample projects for this mode can be found here: [https://github.com/jinja2cpp/e
 
 #### 'external-boost' mode
 
-The `boost` library is wildly used (except of other Jinja2C++ dependencies), so it's possible to build Jinja2C++ with only `boost` provided as an external dependencies. In this case Jinja2C++ will take `boost` from the outside of the project tree, but all other dependencies will be taken from the submodules. Jinja2C++ build system tries to find boost with the standard `find_package` approach, so, it's necessary for this mode that path to the `boost` is provided with the standard ways (such as `BOOST_ROOT` environment variable). `cmake` invocation for this mode is also quite simple:
+The `boost` library is wildly used (except of other Jinja2C++ dependencies), so it's possible to build Jinja2C++ with only `boost` provided as an external dependencies. In this case Jinja2C++ will take `boost` from the outside of the project tree, but all other dependencies will be downloaded. Jinja2C++ build system tries to find boost with the standard `find_package` approach, so, it's necessary for this mode that path to the `boost` is provided with the standard ways (such as `BOOST_ROOT` environment variable). `cmake` invocation for this mode is also quite simple:
 ```
 > cmake <path_to_jinja2cpp_root> -DCMAKE_BUILD_TYPE=Release -DJINJA2CPP_DEPS_MODE=external-boost
 ```
@@ -127,7 +123,7 @@ Sample projects for this mode can be found here: [https://github.com/jinja2cpp/e
 
 In this mode all Jinja2C++ build system tries to find all necessary dependencies outside the project tree. Path to the projects should be provided via `CMAKE_PREFIX_PATH` variable. This mode is suitable when you want to handle all external libs for your project manually and separately. `cmake` invocation for this mode is also quite simple:
 ```
-cmake <path_to_jinja2cpp_root> -DCMAKE_BUILD_TYPE=Release -DJINJA2CPP_BUILD_TESTS=OFF -DJINJA2CPP_DEPS_MODE=external -DCMAKE_PREFIX_PATH="thirdparty/expected-lite;thirdparty/variant-lite;thirdparty/optional-lite;thirdparty/string-view-lite;thirdparty/fmt
+cmake <path_to_jinja2cpp_root> -DCMAKE_BUILD_TYPE=Release -DJINJA2CPP_BUILD_TESTS=OFF -DJINJA2CPP_DEPS_MODE=external -DCMAKE_PREFIX_PATH="<paths to expected-lite, variant-lite, optional-lite, string-view-lite and fmt, separated by semicolons>"
 ```
 This mode is default for the releases branches in order to make archives with Jinja2C++ sources compilable by default.
 
@@ -144,7 +140,7 @@ You can define (via -D command line CMake option) the following build flags:
 ## Link with you projects
 Jinja2C++ is a CMake project and follow the standard ways of the CMake project `find` script implementation. So, you can either include Jinja2C++ as a subproject of your project. In this case you should link against `jinja2cpp` target. All necessary settings are already associated with this target. For instance:
 ```cmake
-cmake_minimum_required (VERSION 3.0.0 FATAL_ERROR)
+cmake_minimum_required (VERSION 3.23 FATAL_ERROR)
 project (Jinja2CppBuildTest CXX)
 
 set (TARGET_NAME jinja2cpp_build_test)
@@ -176,7 +172,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release -Djinja2cpp_DIR=../.jinja2cpp-install/lib/ji
 3. In the CMake script of your project you should find Jinja2C++ with the `find_package` invocation:
 
 ```cmake
-cmake_minimum_required (VERSION 3.0.0 FATAL_ERROR)
+cmake_minimum_required (VERSION 3.23 FATAL_ERROR)
 project (Jinja2CppBuildTest CXX)
 
 set (TARGET_NAME jinja2cpp_build_test)

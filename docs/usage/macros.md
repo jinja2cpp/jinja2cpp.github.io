@@ -16,7 +16,7 @@ nav_order: 4
 
 ## Defining macro
 
-Ths sample above violates 'DRY' rule. It contains the code which could be generalized. And Jinja2 supports features for such kind generalization. This feature called '**macro**'. The sample can be rewritten the following way:
+The sample above violates 'DRY' rule. It contains the code which could be generalized. And Jinja2 supports features for such kind generalization. This feature called '**macro**'. The sample can be rewritten the following way:
 {% raw %}
 ```c++
 {% macro MethodsDecl(class, access) %}
