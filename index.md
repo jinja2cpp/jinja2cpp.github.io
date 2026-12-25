@@ -35,14 +35,15 @@ version.
 - **The templates Python Jinja2 renders, rendered the same way.** Over 4,000 templates are
   rendered by both engines on every pull request; the
   [compatibility page]({{ "/docs/j2_compatibility.html" | relative_url }}) says what differs.
-- **Safe with templates your users write.** Limits on time, memory and output, a file loader
-  that stays in its folder, and an optional sandbox policy.
+- **Ready for templates your users write.** Limits on time, memory and output (turn them on with
+  `UntrustedSettings()`), a file loader that stays in its folder, and an optional sandbox policy.
 - **LLM chat templates.** Hugging Face chat templates render as `transformers` renders them,
   with filters against prompt injection through special tokens.
 - **Errors you can act on.** Every load and render returns a result with a stable code, the
   file, line and column, and Jinja2's message.
-- **Easy to embed.** C++17, no Boost, output to any container, your structs and JSON documents
-  as template data, a C API for other languages, and a Python module.
+- **Easy to embed.** C++17, no Boost in the core, output to any container, your structs and JSON
+  documents as template data, and, as options, a C API, integers of any size (with
+  Boost.Multiprecision) and a Python module.
 - **Fast.** Faster than Python Jinja2 on the library's benchmarks, checked on every pull request.
 
 ## What changes for 1.x users

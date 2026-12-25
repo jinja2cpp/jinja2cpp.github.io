@@ -40,7 +40,8 @@ disagree.
   and `from`, and the `i18n` extension's `trans`.
 - **Values**: values print as Python prints them; strings, lists and dicts have their Python
   methods (`s.split()`, `d.items()`, `l.append()`); integers have no size limit when a big-integer
-  backend is set; `None` and undefined are different, with Jinja2's four undefined policies.
+  backend is set (the library's own uses Boost.Multiprecision, `-DJINJA2CPP_WITH_BIGINT=boost`;
+  without one, arithmetic past `int64_t` is an error); `None` and undefined are different, with Jinja2's four undefined policies.
 - **Filters, tests and globals**: Jinja2's built-in ones, with their arguments and errors, and
   `range`, `dict`, `lipsum`, `cycler`, `joiner` and `namespace`.
 - **Environment**: the options of `jinja2.Environment` as `jinja2::Settings` fields, autoescape
