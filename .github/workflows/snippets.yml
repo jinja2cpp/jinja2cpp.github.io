@@ -1,0 +1,61 @@
+name: 2.x snippets
+
+# Every C++ example on a 2.x page is a whole program: build Jinja2C++ at the commit pinned in
+# _data/library.yml, then compile and run each example and compare its output with the page
+# (bin/check-snippets). Also check that the pages copied from the library are current.
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snippets-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  snippets:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      LANG: C.UTF-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read the pinned library commit
+        id: pin
+        run: |
+          ref=$(sed -n 's/^ref: *\([0-9a-f]\{40\}\) *$/\1/p' _data/library.yml)
+          test -n "$ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: jinja2cpp/Jinja2Cpp
+          ref: ${{ steps.pin.outputs.ref }}
+          path: library
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: nlohmann/json
+          ref: v3.12.0 # the version the library's tests pin
+          path: nlohmann_json
+          persist-credentials: false
+      - name: Pages copied from the library are current
+        run: bin/sync-library-docs --source library --check
+      - name: Install Ninja
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ninja-build
+      - name: Build and install Jinja2C++
+        run: |
+          # STRICT_WARNINGS=OFF: GCC 15 of this image fails the library's -Werror build
+          # (Jinja2Cpp task 0681); drop it once that task is done. The examples keep -Werror.
+          cmake -S library -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DJINJA2CPP_BUILD_TESTS=OFF \
+            -DJINJA2CPP_STRICT_WARNINGS=OFF
+          cmake --build "$RUNNER_TEMP/build" --parallel
+          cmake --install "$RUNNER_TEMP/build" --prefix "$RUNNER_TEMP/jinja2cpp"
+      - name: Compile and run the snippets
+        run: bin/check-snippets --prefix "$RUNNER_TEMP/jinja2cpp" --nlohmann-include nlohmann_json/include

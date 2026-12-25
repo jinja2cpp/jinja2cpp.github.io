@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Compile and run every C++ snippet of the 2.x pages against an installed Jinja2C++.
+
+Rules for the pages (index.md and docs/, not the frozen 1.x tree in _v1/):
+
+- A ```cpp block is a whole program (it has `int main`). It is compiled with -Wall -Wextra
+  -Werror against the library at the commit pinned in _data/library.yml, and run.
+- The first ```text block after it, before the next ```cpp block or heading, is its expected
+  output: stdout must match it exactly (trailing whitespace at the end aside).
+- No other spelling (```c++, ```cxx) is allowed for C++ on a 2.x page, so that no C++ block
+  escapes the check. Templates on their own go in ```jinja blocks, CMake in ```cmake.
+- A ```jinja block whose first line is a comment naming a file ({# name.j2 #}) shows a template
+  that a program on the same page loads: the rest of the block must appear in a ```cpp block
+  of that page as it is, so that the two cannot drift apart.
+- A page whose code shows template tags ({{ or {%) wraps its whole body, after the front
+  matter, in one Liquid raw block: the first line is {% raw %}, the last {% endraw %}, and no
+  other tag named endraw is in between (Liquid ends a raw block at the first such tag, even
+  inside a code block or a string). Links on such a page cannot use Liquid.
+
+Usage: bin/check-snippets --prefix <install prefix> [--nlohmann-include DIR] [--keep DIR] [files]
+"""
+
+import argparse
+import os
+import pathlib
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FENCE = re.compile(r"^(```+)\s*([A-Za-z0-9_+-]*)\s*$")
+CPP_ALIASES = {"c++", "cxx", "cc", "C++", "CPP"}
+
+
+def pages(args_files):
+    if args_files:
+        return [pathlib.Path(f).resolve() for f in args_files]
+    found = [ROOT / "index.md"]
+    found += sorted((ROOT / "docs").rglob("*.md"))
+    return [p for p in found if "reference" not in p.relative_to(ROOT).parts]
+
+
+def rel(path):
+    try:
+        return path.relative_to(ROOT)
+    except ValueError:
+        return path
+
+
+def blocks(path):
+    """Yield (kind, info, line, text) for code blocks and headings of one page."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    i = 0
+    # Skip front matter.
+    if lines and lines[0].strip() == "---":
+        i = 1
+        while i < len(lines) and lines[i].strip() != "---":
+            i += 1
+        i += 1
+    while i < len(lines):
+        m = FENCE.match(lines[i])
+        if m:
+            fence, info = m.group(1), m.group(2)
+            start = i + 1
+            j = start
+            while j < len(lines) and lines[j].strip() != fence:
+                j += 1
+            yield "code", info, start, "\n".join(lines[start:j]) + "\n"
+            i = j + 1
+            continue
+        if lines[i].startswith("#"):
+            yield "heading", "", i + 1, lines[i]
+        i += 1
+
+
+ENDRAW = re.compile(r"\{%-?\s*endraw\b")
+
+
+def raw_errors(path):
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    body = lines
+    if lines and lines[0].strip() == "---":
+        end = lines.index("---", 1)
+        body = lines[end + 1:]
+    codes = "".join(t for k, _, _, t in blocks(path) if k == "code")
+    if "{{" not in codes and "{%" not in codes:
+        return []
+    content = [ln for ln in body if ln.strip()]
+    ends = [i for i, ln in enumerate(body) if ENDRAW.search(ln)]
+    ok = (content and content[0].strip() == "{% raw %}" and content[-1].strip() == "{% endraw %}"
+          and len(ends) == 1 and body[ends[0]].strip() == "{% endraw %}")
+    if ok:
+        return []
+    return [f"{rel(path)}: its code shows template tags, so its whole body must be one {{% raw %}} block "
+            "with no other endraw tag inside (split such a tag in a C++ string: \"{% end\" \"raw %}\")"]
+
+
+def snippets(path):
+    """Return a list of (line, source, expected_output_or_None) and a list of errors."""
+    found, errors = [], raw_errors(path)
+    current = None
+    all_blocks = list(blocks(path))
+    cpp_text = "".join(t for k, i, _, t in all_blocks if k == "code" and i == "cpp")
+    for kind, info, line, text in all_blocks:
+        if kind == "code" and info == "jinja":
+            first, _, rest = text.partition("\n")
+            if re.fullmatch(r"\{#\s*\S+\s*#\}", first.strip()) and rest.strip() not in cpp_text:
+                errors.append(f"{rel(path)}:{line}: template {first.strip()} is not the one a program on this page loads")
+
+        if kind == "heading":
+            current = None
+            continue
+        if info in CPP_ALIASES:
+            errors.append(f"{rel(path)}:{line}: C++ block marked '{info}': mark it 'cpp' so that it is checked")
+            continue
+        if info == "cpp":
+            if not re.search(r"\bint\s+main\s*\(", text):
+                errors.append(f"{rel(path)}:{line}: cpp block without int main(): every C++ block is a whole program")
+                continue
+            current = [line, text, None]
+            found.append(current)
+        elif info == "text" and current is not None and current[2] is None:
+            current[2] = text
+            current = None
+    return [tuple(s) for s in found], errors
+
+
+def flags(prefix, nlohmann):
+    env = dict(os.environ)
+    pc = [str(pathlib.Path(prefix) / d / "pkgconfig") for d in ("lib", "lib64", "share")]
+    env["PKG_CONFIG_PATH"] = os.pathsep.join(pc + [env.get("PKG_CONFIG_PATH", "")])
+    out = subprocess.run(["pkg-config", "--static", "--cflags", "--libs", "jinja2cpp"],
+                         env=env, check=True, capture_output=True, text=True).stdout
+    extra = ["-I" + nlohmann] if nlohmann else []
+    return shlex.split(out), extra
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--prefix", required=True, help="install prefix of Jinja2C++")
+    ap.add_argument("--nlohmann-include", help="include directory of nlohmann/json")
+    ap.add_argument("--cxx", default=os.environ.get("CXX", "c++"))
+    ap.add_argument("--std", default="c++17")
+    ap.add_argument("--keep", help="write the sources and binaries here")
+    ap.add_argument("files", nargs="*")
+    args = ap.parse_args()
+
+    libflags, nlohmann = flags(args.prefix, args.nlohmann_include)
+    work = pathlib.Path(args.keep) if args.keep else pathlib.Path(tempfile.mkdtemp(prefix="snippets-"))
+    work.mkdir(parents=True, exist_ok=True)
+
+    failures, count = [], 0
+    for page in pages(args.files):
+        found, errors = snippets(page)
+        failures += errors
+        rel_page = rel(page)
+        for line, source, expected in found:
+            count += 1
+            where = f"{rel_page}:{line}"
+            stem = re.sub(r"[^A-Za-z0-9]+", "_", f"{rel_page.with_suffix('')}_{line}")
+            src = work / f"{stem}.cpp"
+            exe = work / stem
+            src.write_text(source, encoding="utf-8")
+            cmd = [args.cxx, f"-std={args.std}", "-Wall", "-Wextra", "-Werror", "-o", str(exe), str(src)]
+            if "jinja2cpp/binding/nlohmann_json.h" in source:
+                if not nlohmann:
+                    failures.append(f"{where}: needs --nlohmann-include")
+                    continue
+                cmd += nlohmann
+            cmd += libflags
+            built = subprocess.run(cmd, capture_output=True, text=True)
+            if built.returncode != 0:
+                failures.append(f"{where}: does not compile\n{built.stderr}")
+                continue
+            ran = subprocess.run([str(exe)], capture_output=True, text=True, timeout=60)
+            if ran.returncode != 0:
+                failures.append(f"{where}: exits with {ran.returncode}\n{ran.stdout}{ran.stderr}")
+                continue
+            if expected is not None and ran.stdout.rstrip() != expected.rstrip():
+                failures.append(f"{where}: output differs\n--- page\n{expected.rstrip()}\n--- program\n{ran.stdout.rstrip()}")
+                continue
+            status = "ok" if expected is not None else "ok (no output shown)"
+            print(f"{where}: {status}")
+
+    for f in failures:
+        print(f"FAIL {f}", file=sys.stderr)
+    print(f"{count} snippets, {len(failures)} failures")
+    return 1 if failures or count == 0 else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

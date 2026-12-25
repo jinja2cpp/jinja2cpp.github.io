@@ -28,10 +28,32 @@ The site serves two versions of the documentation side by side:
 `_includes/header_custom.html` and the banner in `_includes/components/breadcrumbs.html` link
 to it, or to that version's home page when there is no such page.
 
-A 2.x page that is not written yet is a stub with `redirect_to` its 1.x page, so the old URL
-(README links, search engines) still opens something. To write the 2.x page, replace the stub's
-front matter and body with the page; the selector picks it up by its URL. The API reference
-under `docs/reference/` is generated in CI (task 0241).
+Every 1.x page has a 2.x page of the same name. A 2.x page that is not written yet would be a
+stub with `redirect_to` its 1.x page, so that the old URL still opens something; the selector
+does not count such a stub as a 2.x page. The API reference under `docs/reference/` is generated
+in CI (task 0241).
+
+## The 2.x pages are checked against the library
+
+`_data/library.yml` pins the Jinja2C++ commit the 2.x pages describe (2.0 is not tagged yet).
+The `2.x snippets` workflow builds the library at that commit and runs:
+
+- `bin/check-snippets`: every ```` ```cpp ```` block on a 2.x page is a whole program; it is
+  compiled with `-Wall -Wextra -Werror` and run, and the first ```` ```text ```` block after it
+  must be its output. C++ marked any other way (```` ```c++ ````) is refused, so no example
+  escapes the check. A page whose code shows template tags is wrapped in one `{% raw %}` block;
+  the script's header has the rules.
+- `bin/sync-library-docs --check`: pages copied from the library (the roadmap) match it.
+
+Locally, build and install the library at the pinned commit, then:
+
+```sh
+bin/check-snippets --prefix <install folder> --nlohmann-include <nlohmann/json>/include
+bin/sync-library-docs --source <Jinja2Cpp checkout>      # after moving the pin
+```
+
+To move the pin, edit `_data/library.yml`, run `bin/sync-library-docs` and fix what
+`bin/check-snippets` reports. Pages name the pinned commit in their footer.
 
 ## Deploy
 
