@@ -2,7 +2,7 @@
 layout: default
 title: API Reference
 nav_order: 6
-redirect_to: "/docs/reference/1.0/html/index.html"
+redirect_to: "/docs/reference/"
 ---
 
-Open Jinja2C++ API reference: [./reference/1.0/html/index.html](./reference/1.0/html/index.html)
+The Jinja2C++ API reference is generated from the library headers: [open it](/docs/reference/).
