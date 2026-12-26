@@ -29,6 +29,13 @@ PAGES = [
         "permalink": "/docs/roadmap/",
         "description": "\"What Jinja2C++ 2.0 brings, what is left before it is tagged, and what comes after\"",
     }),
+    ("docs/comparison.md", "docs/comparison.md", {
+        "layout": "default",
+        "title": "Comparison with other engines",
+        "nav_order": 9,
+        "permalink": "/docs/comparison/",
+        "description": "\"Speed, feature parity, robustness, footprint and license of Jinja2C++ against Python Jinja2, MiniJinja, Tera, minja, inja and the engines of llama.cpp and jinja.cpp\"",
+    }),
 ]
 
 
