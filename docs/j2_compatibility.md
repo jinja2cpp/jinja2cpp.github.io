@@ -82,7 +82,8 @@ describes 1.3.2.
 
 ## Compared with other engines
 
-A generated comparison of Jinja2C++ with other C++ template engines, for features and speed, is
-being prepared for the 2.0 release (see the [roadmap](roadmap/)). The old comparison table on the
-1.x page is not maintained.
+The [comparison page](comparison/) is generated from the library's benchmark and parity runs: speed
+against Python Jinja2, inja, minja, MiniJinja and Tera, how many cases of the parity corpus each engine
+renders as Python does, robustness, footprint and license. The old comparison table on the 1.x page is not
+maintained.
 {% endraw %}
