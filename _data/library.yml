@@ -2,6 +2,6 @@
 # every C++ snippet against it, bin/sync-library-docs copies docs/roadmap.md from it, and the
 # pages name it. 2.0 is not tagged yet; move the pin to the release candidate, then to the tag.
 # After moving it, run bin/sync-library-docs and commit the result.
-ref: 03c30fd103cfe0ab4983836cd1f70e95d2c2e625
-short: 03c30fd
+ref: b2ce6437c2856fddab75c9fafe863d1516b32bcf
+short: b2ce643
 date: 2026-12-28
