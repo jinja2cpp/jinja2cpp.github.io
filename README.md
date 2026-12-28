@@ -12,6 +12,7 @@ bundle install
 bundle exec jekyll serve      # http://127.0.0.1:4000
 bundle exec jekyll build      # output in _site/
 bin/build-reference           # API references into _site/ (Linux x86_64; git, cmake, zstd)
+bin/build-playground          # the playground's engines into _site/ (git, cmake, ninja, node)
 bin/check-links               # internal links of _site/
 bin/check-links --external    # plus links to other sites
 ```
@@ -74,3 +75,12 @@ by `bin/build-reference` and never committed. It runs Jinja2Cpp's own `cmake/dox
 with the Doxygen pinned in its `scripts/install_doxygen.sh`, on the Jinja2Cpp commit and tag
 named at the top of the script. 2.x follows a pinned master commit until 2.0 is tagged: to
 refresh it, change `JINJA2CPP_2X_REF` there. The 1.x front page is `doxygen/1.x/mainpage.md`.
+
+## Playground
+
+`/playground/` renders a template in the browser with Jinja2C++ and, on request, with Python
+Jinja2 beside it. `playground/` holds the page; `bin/build-playground` puts the engines next to
+it in `_site/`, and nothing of them is committed: Jinja2Cpp's `tools/playground` built with
+Emscripten at the commit `_data/library.yml` pins, and Pyodide with Jinja2. To try a local
+library checkout, set `JINJA2CPP_SOURCE` and preview `_site/` with any static file server
+(`jekyll serve` rebuilds `_site/` without the engines).

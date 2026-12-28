@@ -30,6 +30,9 @@ for generated code, reports, web pages and LLM chat templates.
 The version selector at the top of every page switches to the same page in the other
 version.
 
+Try it without installing anything: the [playground]({{ "/playground/" | relative_url }}) renders
+templates in your browser with Jinja2C++ and Python Jinja2 side by side.
+
 ## What 2.0 brings
 
 - **The templates Python Jinja2 renders, rendered the same way.** Over 4,000 templates are
