@@ -1,0 +1,16 @@
+#playground textarea, #playground .pg-output, #playground input[type="text"] {
+  box-sizing: border-box; width: 100%; font-family: SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem; line-height: 1.45; color: inherit; background: transparent;
+  border: 1px solid #8888; border-radius: 4px; padding: 0.5rem 0.75rem;
+}
+#playground textarea { resize: vertical; }
+#playground select { color: inherit; background: transparent; border: 1px solid #8888; border-radius: 4px; padding: 0.25rem; }
+#playground select option { color: #000; background: #fff; }
+#playground .pg-label { display: block; margin: 1rem 0 0.25rem; font-weight: 600; }
+#playground .pg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+#playground fieldset.pg-row { border: 0; padding: 0; margin: 1rem 0; }
+#playground fieldset legend { font-weight: 600; }
+#playground .pg-output { min-height: 3rem; max-height: 30rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+#playground .pg-output.pg-error { border-color: #d73a49; }
+#playground .pg-note { opacity: 0.75; font-size: 0.875rem; }
+#playground .pg-name { max-width: 20rem; }

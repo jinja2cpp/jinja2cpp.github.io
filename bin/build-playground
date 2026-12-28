@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Builds what the playground page needs into the built site (docs/tasks/0244 of Jinja2Cpp). Run it
+# after `bundle exec jekyll build`; nothing of it is committed.
+#
+#   bin/build-playground           # _site/playground/wasm/ and _site/playground/py/
+#
+#  - wasm/: Jinja2Cpp's tools/playground built with Emscripten, at the commit _data/library.yml pins
+#  - py/:   Pyodide with Jinja2, for the comparison. Python 3.12 and Jinja2 3.1.6, as the library's
+#           parity tests use; every download is checked against the hashes below
+#
+# Needs git, cmake >= 3.23, ninja, curl, python3, node and tar. Emscripten is taken from $EMSDK when
+# set and installed under _playground-src/ otherwise. $JINJA2CPP_SOURCE builds a local checkout
+# instead of the pinned commit, and $JINJA2CPP_CMAKE_ARGS adds cmake arguments.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# The same release as Jinja2Cpp's .github/workflows/wasm.yml
+EMSDK_VERSION=7.0.5
+PYODIDE_VERSION=0.27.7
+PYODIDE_SHA512=45449526585075f59f80ef615470a25e81be9d5650452e43f45ce0a4b27f55c80604b4802a83cbf244e23a29316c7426d6444849e59405dba51203b6eaaa5244
+
+SRC="${JINJA2CPP_PLAYGROUND_SRC:-_playground-src}"
+SITE="${JEKYLL_SITE:-_site}"
+OUT="$SITE/playground"
+[ -d "$OUT" ] || { echo "build-playground: run 'bundle exec jekyll build' first ($OUT is missing)" >&2; exit 1; }
+mkdir -p "$SRC" "$OUT/wasm" "$OUT/py"
+SRC="$(cd "$SRC" && pwd)"
+
+download() { # <url> <file> <sha256 | sha512>
+    local algorithm=sha256sum
+    [ ${#3} -eq 128 ] && algorithm=sha512sum
+    [ -f "$2" ] && echo "$3  $2" | "$algorithm" --check --status && return
+    curl -fsSL --retry 3 -o "$2" "$1"
+    echo "$3  $2" | "$algorithm" --check --quiet
+}
+
+# The module
+if [ -z "${EMSDK:-}" ]; then
+    [ -d "$SRC/emsdk/.git" ] || git clone -q --depth 1 --branch "$EMSDK_VERSION" https://github.com/emscripten-core/emsdk.git "$SRC/emsdk"
+    "$SRC/emsdk/emsdk" install "$EMSDK_VERSION" >/dev/null
+    "$SRC/emsdk/emsdk" activate "$EMSDK_VERSION" >/dev/null
+    EMSDK="$SRC/emsdk"
+fi
+# shellcheck disable=SC1091
+source "$EMSDK/emsdk_env.sh" >/dev/null 2>&1
+
+library="${JINJA2CPP_SOURCE:-}"
+if [ -z "$library" ]; then
+    library="$SRC/Jinja2Cpp"
+    ref=$(sed -n 's/^ref: *\([0-9a-f]\{40\}\).*/\1/p' _data/library.yml)
+    [ -n "$ref" ] || { echo "build-playground: no ref in _data/library.yml" >&2; exit 1; }
+    if [ ! -d "$library/.git" ]; then
+        git init -q "$library"
+        git -C "$library" remote add origin https://github.com/jinja2cpp/Jinja2Cpp.git
+    fi
+    git -C "$library" fetch -q --depth 1 origin "$ref"
+    git -C "$library" -c advice.detachedHead=false checkout -q --force FETCH_HEAD
+fi
+# shellcheck disable=SC2086
+emcmake cmake -S "$library/tools/playground" -B "$SRC/build" -G Ninja -DCMAKE_BUILD_TYPE=Release ${JINJA2CPP_CMAKE_ARGS:-}
+cmake --build "$SRC/build" --parallel
+node "$library/tools/playground/test.mjs" "$SRC/build"
+cp "$SRC/build/jinja2cpp_playground.js" "$SRC/build/jinja2cpp_playground.wasm" "$OUT/wasm/"
+
+# Python Jinja2
+download "https://registry.npmjs.org/pyodide/-/pyodide-$PYODIDE_VERSION.tgz" "$SRC/pyodide.tgz" "$PYODIDE_SHA512"
+for file in pyodide.js pyodide.asm.js pyodide.asm.wasm python_stdlib.zip pyodide-lock.json; do
+    tar -xzf "$SRC/pyodide.tgz" -C "$OUT/py" --strip-components=1 "package/$file"
+done
+download https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl \
+    "$OUT/py/jinja2-3.1.6-py3-none-any.whl" 85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67
+download https://files.pythonhosted.org/packages/7e/99/7690b6d4034fffd95959cbe0c02de8deb3098cc577c67bb6a24fe5d7caa7/markupsafe-3.0.3.tar.gz \
+    "$SRC/markupsafe.tar.gz" 722695808f4b6457b320fdc131280796bdceb04ab50fe1795cd540799ebe1698
+# MarkupSafe has no pure-Python wheel: take the package's .py files, which include its fallback
+# for the C speedups
+python3 -I - "$SRC/markupsafe.tar.gz" "$OUT/py/markupsafe.zip" <<'PY'
+import sys, tarfile, zipfile
+with tarfile.open(sys.argv[1]) as source, zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as out:
+    for member in source.getmembers():
+        parts = member.name.split("/")
+        if member.isfile() and parts[1:3] == ["src", "markupsafe"] and parts[-1].endswith(".py"):
+            out.writestr("/".join(parts[2:]), source.extractfile(member).read())
+PY
+echo "$OUT: $(du -sh "$OUT" | cut -f1)"

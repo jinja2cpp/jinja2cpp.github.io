@@ -1,0 +1,60 @@
+---
+layout: default
+title: Playground
+nav_order: 3
+description: "Try Jinja2C++ in the browser and compare its output with Python Jinja2"
+---
+<link rel="stylesheet" href="{{ '/playground/playground.css' | relative_url }}">
+
+<h1>Playground</h1>
+<p>Jinja2C++ compiled to WebAssembly, built from master at
+<a href="https://github.com/jinja2cpp/Jinja2Cpp/tree/{{ site.data.library.ref }}"><code>{{ site.data.library.short }}</code></a>.
+Templates are rendered in your browser and are not sent anywhere.</p>
+
+<div id="playground">
+  <p class="pg-row">
+    <label>Example <select id="pg-example"></select></label>
+    <button type="button" class="btn" id="pg-share">Copy link</button>
+    <span id="pg-shared" role="status"></span>
+  </p>
+
+  <label class="pg-label" for="pg-template">Template</label>
+  <textarea id="pg-template" rows="10" spellcheck="false"></textarea>
+
+  <label class="pg-label" for="pg-context">Context (a JSON object)</label>
+  <textarea id="pg-context" rows="6" spellcheck="false"></textarea>
+
+  <div id="pg-templates"></div>
+  <p class="pg-row"><button type="button" class="btn" id="pg-add">Add a template for extends, include or import</button></p>
+
+  <fieldset class="pg-row">
+    <legend>Settings</legend>
+    <label><input type="checkbox" id="pg-autoescape"> autoescape</label>
+    <label><input type="checkbox" id="pg-trimBlocks"> trim_blocks</label>
+    <label><input type="checkbox" id="pg-lstripBlocks"> lstrip_blocks</label>
+    <label><input type="checkbox" id="pg-strictUndefined"> StrictUndefined</label>
+  </fieldset>
+
+  <p class="pg-row">
+    <label><input type="checkbox" id="pg-compare"> Compare with Python Jinja2</label>
+    <span class="pg-note">(loads Python into the page, about 10&nbsp;MB)</span>
+  </p>
+
+  <p class="pg-note">The context is read as JSON. Jinja2C++ reads an integer beyond 64 bits there
+  as a float, which Python does not.</p>
+
+  <h2 id="output">Jinja2C++</h2>
+  <pre id="pg-cpp" class="pg-output" aria-live="polite">Loading…</pre>
+
+  <div id="pg-python-box" hidden>
+    <h2 id="python-output">Python Jinja2</h2>
+    <p id="pg-verdict" role="status"></p>
+    <pre id="pg-python" class="pg-output"></pre>
+    <p class="pg-note">Jinja2 <span id="pg-python-version">3.1.6</span> under
+    <a href="https://pyodide.org">Pyodide</a>, in its <code>SandboxedEnvironment</code>, so a few
+    templates that reach into Python's internals are refused there.</p>
+  </div>
+</div>
+
+<noscript><p>The playground needs JavaScript and WebAssembly.</p></noscript>
+<script src="{{ '/playground/playground.js' | relative_url }}" defer></script>
