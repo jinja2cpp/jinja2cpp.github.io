@@ -1,0 +1,21 @@
+// The dark theme, the default. See light.scss.
+$color-scheme: dark;
+$body-background-color: #15171a;
+$body-heading-color: #eceef0;
+$body-text-color: #eceef0;
+$link-color: #8cc8ee;
+$nav-child-link-color: #a9b0b8;
+$sidebar-color: #15171a;
+$base-button-color: #15171a;
+$btn-primary-color: #8cc8ee;
+$code-background-color: #1e2226;
+$code-linenumber-color: #eceef0;
+$feedback-color: #1e2226;
+$table-background-color: #15171a;
+$search-background-color: #1e2226;
+$search-result-preview-color: #a9b0b8;
+$border-color: #33383f;
+$grey-dk-000: #a9b0b8;
+$grey-dk-100: #a9b0b8;
+
+@import "./vendor/accessible-pygments/github-dark";

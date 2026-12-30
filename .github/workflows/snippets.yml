@@ -1,6 +1,6 @@
 name: 2.x snippets
 
-# Every C++ example on a 2.x page is a whole program: build Jinja2C++ at the commit pinned in
+# Every C++ example on a 2.x page is a whole program: build Jinja2Cpp at the commit pinned in
 # _data/library.yml, then compile and run each example and compare its output with the page
 # (bin/check-snippets). Also check that the pages copied from the library are current.
 
@@ -49,7 +49,7 @@ jobs:
         run: bin/sync-library-docs --source library --check
       - name: Install Ninja
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ninja-build
-      - name: Build and install Jinja2C++
+      - name: Build and install Jinja2Cpp
         run: |
           # STRICT_WARNINGS=OFF: GCC 15 of this image fails the library's -Werror build
           # (Jinja2Cpp task 0681); drop it once that task is done. The examples keep -Werror.

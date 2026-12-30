@@ -2,7 +2,7 @@
 layout: default
 title: Jinja2 Compatibility
 nav_order: 7
-description: "How closely Jinja2C++ 2.x follows Python Jinja2, and where to find each difference"
+description: "How closely Jinja2Cpp 2.x follows Python Jinja2, and where to find each difference"
 ---
 {% raw %}
 # Jinja2 compatibility
@@ -16,7 +16,7 @@ description: "How closely Jinja2C++ 2.x follows Python Jinja2, and where to find
 
 ## The rule
 
-Jinja2C++ 2.x renders what Python Jinja2 renders and rejects what Jinja2 rejects. One version of
+Jinja2Cpp 2.x renders what Python Jinja2 renders and rejects what Jinja2 rejects. One version of
 Python Jinja2 is the reference (3.1.6 on Python 3.12 for 2.0; the library's
 `jinja2cpp/version.h` names it as `JINJA2CPP_ORACLE_JINJA2`). A difference from it is a bug,
 unless it is listed as deliberate.
@@ -50,13 +50,13 @@ disagree.
 - **Templates of LLM chat models**: Hugging Face chat templates render as the `transformers`
   library renders them.
 
-## Where Jinja2C++ differs on purpose
+## Where Jinja2Cpp differs on purpose {#where-jinja2c-differs-on-purpose}
 
 - **C++-only filters.** `applymacro`, `camelize`, `underscorize`, `escapecpp`, `toyaml` and the
   prompt filters (`neutralize`, `fence`, `count_tokens`, `truncate_tokens`, `pack`) exist only in
-  Jinja2C++; see
+  Jinja2Cpp; see
   [docs/cpp-only-filters.md](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/docs/cpp-only-filters.md).
-- **Errors arrive as results.** Where Jinja2 raises an exception, Jinja2C++ returns an error with
+- **Errors arrive as results.** Where Jinja2 raises an exception, Jinja2Cpp returns an error with
   a code, the place and Jinja2's message ([Error reporting](usage/error_reporting.html)).
   Exceptions thrown by your callables are kept in the error rather than propagated.
 - **No shared mutable objects.** The data you pass is read-only to the template: a list method

@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Jinja2C++ Usage
+title: Jinja2Cpp Usage
 nav_order: 3
 has_children: true
 permalink: /docs/usage
 ---
 {% raw %}
-# Jinja2C++ usage
+# Jinja2Cpp usage
 
-How to write templates for Jinja2C++ 2.x and run them from C++. Every C++ example on these pages
+How to write templates for Jinja2Cpp 2.x and run them from C++. Every C++ example on these pages
 is a whole program, compiled and run by this site's CI; the output under it is what it prints.
 
 - [Basic features](usage/basic.html): templates, parameters, rendering and settings.
@@ -24,5 +24,5 @@ is a whole program, compiled and run by this site's CI; the output under it is w
 
 The template language itself is Python Jinja2's, and its
 [template designer documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/) applies;
-[Jinja2 compatibility](j2_compatibility.html) says where Jinja2C++ differs.
+[Jinja2 compatibility](j2_compatibility.html) says where Jinja2Cpp differs.
 {% endraw %}

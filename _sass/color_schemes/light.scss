@@ -1,0 +1,22 @@
+// The light theme. The names are the theme's (just-the-docs _sass/support/_variables.scss);
+// custom/custom.scss turns them and the site's own colours into CSS variables.
+$color-scheme: light;
+$body-background-color: #fff;
+$body-heading-color: #17191c;
+$body-text-color: #17191c;
+$link-color: #1c5f8a;
+$nav-child-link-color: #555b63;
+$sidebar-color: #fff;
+$base-button-color: #fff;
+$btn-primary-color: #1c5480;
+$code-background-color: #f3f5f7;
+$code-linenumber-color: #17191c;
+$feedback-color: #f3f5f7;
+$table-background-color: #fff;
+$search-background-color: #fff;
+$search-result-preview-color: #555b63;
+$border-color: #d9dde2;
+$grey-dk-000: #555b63;
+$grey-dk-100: #555b63;
+
+@import "./vendor/accessible-pygments/github-light";

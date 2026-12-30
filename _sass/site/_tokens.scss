@@ -1,0 +1,51 @@
+// The colours of the current scheme (_sass/color_schemes/) as CSS variables, and what the
+// documentation pages and the API reference share besides the header.
+:root {
+  --bg: #{$body-background-color};
+  --ink: #{$body-text-color};
+  --link: #{$link-color};
+  --line: #{$border-color};
+  --panel: #{$code-background-color};
+  --muted: #{$nav-child-link-color};
+  --button: #{$btn-primary-color};
+  --night: #1d2b38;
+  @if $color-scheme == dark {
+    --on-button: #10202c;
+    --sky: #1d2b38;
+    --sun: #2b3e4f;
+    --gate: #d9472b;
+    --gate-shade: #a13019;
+    --plaque: #15171a;
+    --card: #101214;
+    --ours: #ff8d73;
+    --bar: #5b6672;
+    --control: #5b6672;
+    --note: #3a2d10;
+    --on-note: #ffdf9e;
+  } @else {
+    --on-button: #fff;
+    --sky: #dfe9f0;
+    --sun: #fff;
+    --gate: #cf3a20;
+    --gate-shade: #a42a14;
+    --plaque: #fff;
+    --card: #fff;
+    --ours: #b92f17;
+    --bar: #aeb8c2;
+    --control: #7d8791;
+    --note: #fff1d6;
+    --on-note: #5c3d00;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 78rem;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+  margin: 0 auto;
+}

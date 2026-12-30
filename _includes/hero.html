@@ -1,0 +1,20 @@
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>Python’s Jinja2 templates, in C++</h1>
+    <p class="hero-lead">A C++17 library for generated code, reports, web pages and LLM chat templates.
+      It follows Python Jinja2 closely, and every known difference is listed.</p>
+    <div class="actions">
+      <a class="action action-main" href="{{ '/docs/getting_started.html' | relative_url }}">Get started</a>
+      <a class="action" href="{{ '/playground/' | relative_url }}">Try it in the browser</a>
+    </div>
+    <p class="hero-small">2.0 is in development. The latest release is 1.3.2: <a href="#which-version-to-use">which version to use</a>.</p>
+  </div>
+  <div class="hero-picture">
+    {% include gate.svg %}
+    {%- comment -%} The example of docs/getting_started.md, whose output the site's CI checks. {%- endcomment -%}
+    {% raw %}
+    <div class="hero-card"><b>Template</b><code>Hello, {{ name }}! You have {{ messages|length }} new messages.</code></div>
+    {% endraw %}
+    <div class="hero-card"><b>Output</b><code>Hello, Ann! You have 3 new messages.</code></div>
+  </div>
+</div></section>

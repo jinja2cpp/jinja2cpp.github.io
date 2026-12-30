@@ -2,7 +2,7 @@
 layout: default
 title: Build and Install
 nav_order: 4
-description: "Building Jinja2C++ 2.x, installing it and linking it from CMake, pkg-config or Conan"
+description: "Building Jinja2Cpp 2.x, installing it and linking it from CMake, pkg-config or Conan"
 ---
 {% raw %}
 # Build and install
@@ -122,7 +122,7 @@ target_link_libraries(my_app PRIVATE jinja2cpp::jinja2cpp)
 ## Conan
 
 ConanCenter's `jinja2cpp` package is 1.3.2 at most; a 2.0 package is not published yet. Until
-then, Conan 2 can provide the dependencies while you build Jinja2C++ from source:
+then, Conan 2 can provide the dependencies while you build Jinja2Cpp from source:
 
 ```sh
 conan profile detect   # once, if there is no default profile
@@ -168,7 +168,7 @@ The library's README lists all options, with their details.
   lists every change, and `scripts/jinja2cpp_migrate.py` renames them in your code.
 - Everything is declared in `jinja2::v2`, an inline namespace: you write `jinja2::Value`, but a
   program compiled against 1.x headers fails to link with a 2.x library instead of misbehaving.
-  Never write `v2` yourself, and include `<jinja2cpp/fwd.h>` to declare Jinja2C++ types instead of
+  Never write `v2` yourself, and include `<jinja2cpp/fwd.h>` to declare Jinja2Cpp types instead of
   declaring them by hand.
 - Within 2.x, the shared library's SONAME changes whenever the ABI does. A static consumer
   rebuilds after a minor upgrade; patch releases keep the ABI.

@@ -1,7 +1,7 @@
 ---
 layout: prev_next_page
 title: Error Reporting
-parent: Jinja2C++ Usage
+parent: Jinja2Cpp Usage
 nav_order: 8
 ---
 {% raw %}
@@ -192,7 +192,7 @@ prices.j2:29: out_of_range: no price for cake
 ## Error codes and std::error_code
 
 `jinja2::ErrorCode` plugs into `std::error_code`, so code that already handles system errors can
-take Jinja2C++ errors too:
+take Jinja2Cpp errors too:
 
 ```cpp
 #include <jinja2cpp/error_info.h>

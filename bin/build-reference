@@ -6,7 +6,7 @@
 #
 # Both are generated with Jinja2Cpp's own cmake/doxygen.cmake and the Doxygen it pins
 # (scripts/install_doxygen.sh), taken from the 2.x commit below. Linux x86_64 only; needs git,
-# cmake >= 3.23, curl, unzip, tar and zstd.
+# cmake >= 3.23, python3, curl, unzip, tar and zstd.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -31,9 +31,35 @@ fetch "$SRC/2.x" "$JINJA2CPP_2X_REF"
 fetch "$SRC/1.x" "$JINJA2CPP_1X_REF"
 
 DOXYGEN="$("$SRC/2.x/scripts/install_doxygen.sh" "$SRC/doxygen")"
+mkdir -p "$SRC/look"
+LOOK="$(cd "$SRC/look" && pwd)"
+# The library's cmake/doxygen.cmake writes the Doxyfile and runs Doxygen in one go, so this stands in
+# for Doxygen and adds the site's look to the Doxyfile. The colours are in _sass/site/_reference.scss.
+cat >"$LOOK/doxygen" <<WRAPPER
+#!/bin/sh
+if [ -f "\$1" ]; then
+    cat >>"\$1" <<'SETTINGS'
+PROJECT_NAME = "Jinja2Cpp"
+HTML_HEADER  = "$LOOK/header.html"
+SETTINGS
+fi
+exec "$(cd "$(dirname "$DOXYGEN")" && pwd)/doxygen" "\$@"
+WRAPPER
+chmod +x "$LOOK/doxygen"
+
 generate() { # <source> <site path> [mainpage]
     local out="$SRC/out/$2"
-    cmake -DDOXYGEN_EXECUTABLE="$DOXYGEN" -DJINJA2CPP_DOC_SOURCE="$1" -DJINJA2CPP_DOC_OUTPUT="$out" \
+    # Jekyll has rendered docs/reference.html (or the 1.x one) here: its header goes into every page
+    python3 - "$SITE/$2/index.html" doxygen/header.html "$LOOK/header.html" <<'PYTHON'
+import pathlib, re, sys
+
+page, template, out = map(pathlib.Path, sys.argv[1:])
+header = re.search(r'<header class="top".*?</header>', page.read_text(encoding="utf-8"), re.S)
+if not header:
+    sys.exit(f"build-reference: {page} has no site header; run 'bundle exec jekyll build' again")
+out.write_text(template.read_text(encoding="utf-8").replace("@SITE_HEADER@", header.group(0)), encoding="utf-8")
+PYTHON
+    cmake -DDOXYGEN_EXECUTABLE="$LOOK/doxygen" -DJINJA2CPP_DOC_SOURCE="$1" -DJINJA2CPP_DOC_OUTPUT="$out" \
           ${3:+-DJINJA2CPP_DOC_MAINPAGE="$3"} -P "$SRC/2.x/cmake/doxygen.cmake"
     # Copied over the Jekyll output, which holds redirect pages under the same folders
     mkdir -p "$SITE/$2"

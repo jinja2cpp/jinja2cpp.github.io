@@ -1,4 +1,4 @@
-# The Jinja2C++ commit the 2.x pages are checked against: bin/check-snippets compiles and runs
+# The Jinja2Cpp commit the 2.x pages are checked against: bin/check-snippets compiles and runs
 # every C++ snippet against it, bin/sync-library-docs copies docs/roadmap.md from it, and the
 # pages name it. 2.0 is not tagged yet; move the pin to the release candidate, then to the tag.
 # After moving it, run bin/sync-library-docs and commit the result.

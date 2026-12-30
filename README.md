@@ -1,4 +1,4 @@
-# Jinja2C++ website
+# Jinja2Cpp website
 
 Sources of <https://jinja2cpp.github.io>, built with Jekyll and the
 [just-the-docs](https://just-the-docs.com) theme.
@@ -17,6 +17,29 @@ bin/check-links               # internal links of _site/
 bin/check-links --external    # plus links to other sites
 ```
 
+## Look
+
+just-the-docs provides the search, the copy buttons and the base text styles. The frame around
+them is ours:
+
+- `_layouts/default.html` (header, page list, text, headings of the page, footer) and
+  `_layouts/home.html`, with their parts in `_includes/`.
+- `_data/nav.yml`: the page list on the left. Add a new page there.
+- `_sass/color_schemes/`: the dark theme (the default) and the light one. `_sass/custom/`: fonts
+  and the site's styles. Red is only for the project itself: the gate, the logo and our bar in the
+  speed chart. What can be clicked is blue.
+- `_includes/gate.svg` is the gate of the home page, `_includes/mark.svg` the logo in the header.
+  `assets/images/logo.svg` is the same logo as a file; `favicon.ico`, `apple-touch-icon.png` and
+  `preview.png` (the picture in link previews) are drawn from it.
+- `assets/fonts/`: Zen Kaku Gothic New and JetBrains Mono, Latin subset, from the `@fontsource`
+  npm packages, under the SIL Open Font License next to them.
+- The API reference is Doxygen's output with the same header and colours. `bin/build-reference`
+  copies the header from the page Jekyll renders at `docs/reference/` into `doxygen/header.html`;
+  the styles are `_sass/site/_reference.scss` over Doxygen's own. `_sass/site/` holds what both
+  kinds of pages share.
+
+The project's name is written Jinja2Cpp. The frozen 1.x pages keep the name they were written with.
+
 ## Versions
 
 The site serves two versions of the documentation side by side:
@@ -27,8 +50,7 @@ The site serves two versions of the documentation side by side:
   check such a fix against the library's tag 1.3.2, not master.
 
 `_includes/version_info.html` finds the same page in the other version; the selector in
-`_includes/header_custom.html` and the banner in `_includes/components/breadcrumbs.html` link
-to it, or to that version's home page when there is no such page.
+`_includes/site_header.html` and the note in `_includes/version_note.html` link to it, or to that version's home page when there is no such page.
 
 Every 1.x page has a 2.x page of the same name. A 2.x page that is not written yet would be a
 stub with `redirect_to` its 1.x page, so that the old URL still opens something; the selector
@@ -37,7 +59,7 @@ in CI (task 0241).
 
 ## The 2.x pages are checked against the library
 
-`_data/library.yml` pins the Jinja2C++ commit the 2.x pages describe (2.0 is not tagged yet).
+`_data/library.yml` pins the Jinja2Cpp commit the 2.x pages describe (2.0 is not tagged yet).
 The `2.x snippets` workflow builds the library at that commit and runs:
 
 - `bin/check-snippets`: every ```` ```cpp ```` block on a 2.x page is a whole program; it is
@@ -45,7 +67,8 @@ The `2.x snippets` workflow builds the library at that commit and runs:
   must be its output. C++ marked any other way (```` ```c++ ````) is refused, so no example
   escapes the check. A page whose code shows template tags is wrapped in one `{% raw %}` block;
   the script's header has the rules.
-- `bin/sync-library-docs --check`: pages copied from the library (the roadmap) match it.
+- `bin/sync-library-docs --check`: pages copied from the library (the roadmap and the comparison)
+  match it, and so do the numbers of the home page, `_data/comparison.yml`.
 
 Locally, build and install the library at the pinned commit, then:
 
@@ -78,7 +101,7 @@ refresh it, change `JINJA2CPP_2X_REF` there. The 1.x front page is `doxygen/1.x/
 
 ## Playground
 
-`/playground/` renders a template in the browser with Jinja2C++ and, on request, with Python
+`/playground/` renders a template in the browser with Jinja2Cpp and, on request, with Python
 Jinja2 beside it. `playground/` holds the page; `bin/build-playground` puts the engines next to
 it in `_site/`, and nothing of them is committed: Jinja2Cpp's `tools/playground` built with
 Emscripten at the commit `_data/library.yml` pins, and Pyodide with Jinja2. To try a local

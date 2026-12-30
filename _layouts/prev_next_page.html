@@ -5,7 +5,7 @@ layout: default
 {{ content }}
 
 {%- comment -%}
-  Prev / Up / Next among the pages with the same parent, in nav_order. A page of a
+  Previous and next among the pages with the same parent, in nav_order. A page of a
   collection (the 1.x tree in _v1/) looks only at its own collection.
 {%- endcomment -%}
 {%- if page.collection -%}
@@ -14,7 +14,6 @@ layout: default
   {%- assign nav_pages = site.html_pages -%}
 {%- endif -%}
 {%- assign siblings = nav_pages | where: "parent", page.parent | sort: "nav_order" -%}
-{%- assign parent_page = nav_pages | where: "title", page.parent | first -%}
 {%- assign prev_page = nil -%}
 {%- assign next_page = nil -%}
 {%- for sibling in siblings -%}
@@ -24,8 +23,7 @@ layout: default
     {%- assign next_page = siblings[forloop.index] -%}
   {%- endif -%}
 {%- endfor -%}
-<p><div align="center">
-{% if prev_page %}<a href="{{ prev_page.url | relative_url }}">&lt; Prev</a>{% else %}&lt; Prev{% endif %}
-| {% if parent_page %}<a href="{{ parent_page.url | relative_url }}">Up</a>{% else %}Up{% endif %} |
-{% if next_page %}<a href="{{ next_page.url | relative_url }}">Next &gt;</a>{% else %}Next &gt;{% endif %}
-</div></p>
+<nav class="siblings" aria-label="Previous and next page">
+  {% if prev_page %}<a href="{{ prev_page.url | relative_url }}" rel="prev">← {{ prev_page.title }}</a>{% else %}<span></span>{% endif %}
+  {% if next_page %}<a href="{{ next_page.url | relative_url }}" rel="next">{{ next_page.title }} →</a>{% endif %}
+</nav>

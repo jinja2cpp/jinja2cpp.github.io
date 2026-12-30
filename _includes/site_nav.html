@@ -1,0 +1,12 @@
+{%- comment -%} The page list of the current version, from _data/nav.yml. Needs version_info.html. {%- endcomment -%}
+{%- if version_is_1x -%}{%- assign groups = site.data.nav.v1 -%}{%- else -%}{%- assign groups = site.data.nav.v2 -%}{%- endif -%}
+<nav class="side-nav" aria-label="Documentation {% if version_is_1x %}1.x{% else %}2.x{% endif %}">
+  {%- for group in groups %}
+  <p>{{ group.title }}</p>
+  <ul>
+    {%- for item in group.pages %}
+    <li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</nav>

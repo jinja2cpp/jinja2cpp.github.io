@@ -1,0 +1,45 @@
+---
+layout: table_wrappers
+---
+{%- comment -%}
+  The site's frame: header, content, footer. just-the-docs 0.12.0 still brings the search, the
+  copy buttons and the text styles; its side bar and header are not used. Every page but the
+  home page gets the page list on the left (_data/nav.yml) and, on wide windows, its headings
+  on the right (assets/js/site.js fills them in).
+{%- endcomment -%}
+{%- include version_info.html -%}
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  {% include icons/icons.html %}
+  {% include site_header.html %}
+  {% if page.layout == "home" %}
+  {{ content }}
+  {% else %}
+  <div class="wrap docs">
+    {% include site_nav.html %}
+    <div id="main-content" class="main-content">
+      <main>
+        {% include version_note.html %}
+        {% if page.parent %}
+        {%- assign parents = site[page.collection] | default: site.html_pages -%}
+        {%- assign parent_page = parents | where: "title", page.parent | first -%}
+        <p class="crumbs"><a href="{{ parent_page.url | relative_url }}">{{ page.parent }}</a> / {{ page.title }}</p>
+        {% endif %}
+        {% if page.speed_chart %}
+        {%- capture chart %}{% include speed_chart.html %}{% endcapture -%}
+        {%- assign with_chart = chart | append: '<h2 id="summary"' -%}
+        {%- assign content = content | replace_first: '<h2 id="summary"', with_chart -%}
+        {% endif %}
+        {% include vendor/anchor_headings.html html=content beforeHeading="true" anchorBody="<svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><use xlink:href=\"#svg-link\"></use></svg>" anchorClass="anchor-heading" anchorAttrs="aria-labelledby=\"%html_id%\"" %}
+      </main>
+      {% include page_end.html %}
+    </div>
+    <nav class="page-toc" aria-label="On this page"><p>On this page</p><ul></ul></nav>
+  </div>
+  {% endif %}
+  {% include site_footer.html %}
+</body>
+</html>

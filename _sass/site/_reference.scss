@@ -1,0 +1,313 @@
+// The API reference: Doxygen's pages in the site's colours and fonts. Doxygen 1.18 takes nearly all
+// of them from the variables below; the rules after them change sizes and spacing.
+html {
+  color-scheme: $color-scheme;
+
+  --page-background-color: var(--bg);
+  --page-foreground-color: var(--ink);
+  --page-link-color: var(--link);
+  --page-visited-link-color: var(--link);
+  --page-external-link-color: var(--link);
+
+  --index-odd-item-bg-color: var(--bg);
+  --index-even-item-bg-color: var(--panel);
+  --index-header-color: var(--ink);
+  --index-separator-color: var(--line);
+
+  --header-background-color: var(--bg);
+  --header-separator-color: var(--line);
+  --group-header-separator-color: var(--line);
+  --group-header-color: var(--ink);
+  --footer-foreground-color: var(--muted);
+  --citation-label-color: var(--ink);
+  --glow-color: var(--link);
+  --title-background-color: var(--bg);
+  --title-separator-color: var(--line);
+  --blockquote-background-color: var(--panel);
+  --blockquote-border-color: var(--line);
+  --scrollbar-thumb-color: var(--control);
+  --scrollbar-background-color: var(--bg);
+
+  --icon-background-color: var(--button);
+  --icon-foreground-color: var(--on-button);
+  --icon-folder-open-fill-color: var(--sky);
+  --icon-folder-fill-color: var(--sky);
+  --icon-folder-border-color: var(--control);
+  --icon-doc-fill-color: var(--sky);
+  --icon-doc-border-color: var(--control);
+
+  --memdecl-background-color: var(--bg);
+  --memdecl-foreground-color: var(--muted);
+  --memdecl-template-color: var(--muted);
+  --memdecl-border-color: var(--line);
+  --memdef-border-color: var(--line);
+  --memdef-title-background-color: var(--panel);
+  --memdef-proto-background-color: var(--panel);
+  --memdef-proto-text-color: var(--ink);
+  --memdef-param-name-color: var(--ink);
+  --memdef-template-color: var(--muted);
+
+  --table-cell-border-color: var(--line);
+  --table-header-background-color: var(--panel);
+  --table-header-foreground-color: var(--ink);
+  --label-background-color: var(--sky);
+  --label-left-top-border-color: var(--sky);
+  --label-right-bottom-border-color: var(--sky);
+  --label-foreground-color: var(--ink);
+
+  --nav-background-color: var(--bg);
+  --nav-foreground-color: var(--ink);
+  --nav-border-color: var(--line);
+  --nav-breadcrumb-separator-color: var(--line);
+  --nav-breadcrumb-active-bg: var(--panel);
+  --nav-breadcrumb-color: var(--muted);
+  --nav-splitbar-bg-color: var(--panel);
+  --nav-splitbar-handle-color: var(--control);
+  --nav-text-normal-color: var(--ink);
+  --nav-menu-button-color: var(--ink);
+  --nav-menu-background-color: var(--bg);
+  --nav-menu-foreground-color: var(--ink);
+  --nav-menu-active-bg: var(--panel);
+  --nav-menu-active-color: var(--link);
+  --nav-arrow-color: var(--control);
+  --nav-arrow-selected-color: var(--link);
+  --sync-icon-border-color: var(--line);
+  --sync-icon-background-color: var(--bg);
+  --sync-icon-selected-background-color: var(--panel);
+  --sync-icon-color: var(--control);
+  --sync-icon-selected-color: var(--link);
+  --toc-background-color: var(--panel);
+  --toc-border-color: var(--line);
+  --toc-header-color: var(--ink);
+
+  --search-background-color: var(--bg);
+  --search-foreground-color: var(--muted);
+  --search-active-color: var(--ink);
+  --search-filter-background-color: var(--bg);
+  --search-filter-foreground-color: var(--ink);
+  --search-filter-border-color: var(--control);
+  --search-filter-highlight-text-color: var(--on-button);
+  --search-filter-highlight-bg-color: var(--button);
+  --search-results-foreground-color: var(--link);
+  --search-results-background-color: var(--bg);
+  --search-results-border-color: var(--control);
+  --search-box-border-color: var(--control);
+  --search-close-icon-bg-color: var(--muted);
+  --search-close-icon-fg-color: var(--bg);
+
+  --code-preprocessor-color: var(--muted);
+  --code-comment-color: var(--muted);
+  --fragment-foreground-color: var(--ink);
+  --fragment-background-color: var(--panel);
+  --fragment-border-color: var(--panel);
+  --fragment-lineno-border-color: var(--line);
+  --fragment-lineno-background-color: var(--panel);
+  --fragment-lineno-foreground-color: var(--muted);
+  --fragment-lineno-link-fg-color: var(--link);
+  --fragment-lineno-link-bg-color: var(--panel);
+  --fragment-lineno-link-hover-fg-color: var(--link);
+  --fragment-lineno-link-hover-bg-color: var(--sky);
+  --fold-line-color: var(--control);
+  --tooltip-foreground-color: var(--ink);
+  --tooltip-background-color: var(--bg);
+  --tooltip-arrow-background-color: var(--bg);
+  --tooltip-border-color: var(--control);
+  --tooltip-doc-color: var(--muted);
+  --tooltip-declaration-color: var(--ink);
+  --tooltip-link-color: var(--link);
+
+  // The site's code colours (accessible-pygments github-dark and github-light)
+  @if $color-scheme == dark {
+    --code-keyword-color: #ff7b72;
+    --code-type-keyword-color: #ff7b72;
+    --code-flow-keyword-color: #ff7b72;
+    --code-string-literal-color: #a5d6ff;
+    --code-char-literal-color: #a5d6ff;
+  } @else {
+    --code-keyword-color: #cf222e;
+    --code-type-keyword-color: #cf222e;
+    --code-flow-keyword-color: #cf222e;
+    --code-string-literal-color: #0a3069;
+    --code-char-literal-color: #0a3069;
+  }
+
+  // Notes, warnings and the like: one quiet look, the coloured edge tells them apart
+  @each $kind in (todo, test, deprecated, bug, invariant) {
+    --#{$kind}-color-bg: var(--panel);
+    --#{$kind}-color-hl: var(--control);
+    --#{$kind}-color-text: var(--ink);
+  }
+
+  --note-color-bg: var(--panel);
+  --note-color-hl: var(--link);
+  --note-color-text: var(--ink);
+  --warning-color-bg: var(--note);
+  --warning-color-hl: var(--on-note);
+  --warning-color-text: var(--on-note);
+
+  --font-family-normal: #{$body-font-family};
+  --font-family-monospace: #{$mono-font-family};
+  --font-family-nav: var(--font-family-normal);
+  --font-family-title: var(--font-family-normal);
+  --font-family-toc: var(--font-family-normal);
+  --font-family-search: var(--font-family-normal);
+  --font-family-tooltip: var(--font-family-normal);
+}
+
+.wrap {
+  max-width: none;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.top, .top * { box-sizing: border-box; }
+
+.top {
+  z-index: 10000;   // over Doxygen's menu
+  font: 1.0625rem / 1.6 $body-font-family;
+
+  a:hover { background: none; }
+  .version summary::before { content: none; }
+}
+
+.gate-red { fill: var(--gate); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Doxygen's own menu: one more row of the header
+
+#top { border-bottom: 1px solid var(--line); }
+
+.sm-dox {
+  padding: 0 0.75rem;
+  background: var(--bg);
+
+  a, a:active, a:focus, a:hover { font-size: 1rem; }
+}
+
+#MSearchBox { border-radius: 6px; }
+
+#MSearchField { font-size: 1rem; }
+
+// Panes. Doxygen's script gives them heights and a left margin once per window size, which goes
+// stale when the header or the theme changes; as grid items they always fill the space left.
+@media screen {
+  body {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  #top, #nav-path { grid-column: 1 / -1; }
+
+  #side-nav {
+    position: relative;
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  #container {
+    grid-row: 2;
+    grid-column: 2;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+
+  #side-nav, #nav-tree, #doc-content, #page-nav { height: 100% !important; }
+
+  #doc-content { margin-left: 0 !important; }
+}
+
+#nav-tree .label, ul.page-outline div.item { font-size: 0.9375rem; line-height: 1.75rem; }
+
+#nav-tree .item a, ul.page-outline a { color: var(--muted); }
+
+#nav-tree .item a:hover, ul.page-outline a:hover { color: var(--link); }
+
+#nav-tree .selected {
+  background: none;
+
+  .item a, a { font-weight: 700; color: var(--link); }
+}
+
+#nav-path .footer { font-size: 0.875rem; }
+
+// Text
+
+body, table, div, p, dl { font-size: 1rem; line-height: 1.6; }
+
+div.header { border-bottom: 0; }
+
+div.headertitle { padding: 1.5rem 1.5rem 0.5rem; }
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+div.contents { max-width: 62rem; padding: 0 1.5rem 3rem; margin: 0; }
+
+h1.groupheader, h2.groupheader, .contents h1, .contents h2 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+h2.memtitle, .contents h3 { font-weight: 700; }
+
+.memtitle { background-image: none; }
+
+.memproto, dl.reflist dt { text-shadow: none; box-shadow: none; }
+
+.memdoc { background: none; box-shadow: none; }
+
+code, div.line, .memname, .memItemLeft, .memItemRight, .memTemplItemLeft, .memTemplItemRight, .memTemplParams { font-size: 0.875rem; }
+
+p code, li code, td code { background: var(--panel); border: 0; border-radius: 4px; }
+
+div.fragment { padding: 0.9rem 1rem; border: 0; border-radius: 6px; }
+
+// Narrow windows: the text gets the width. The menu and the search still reach every page.
+@media (max-width: 66rem) {
+  #page-nav { display: none; }
+}
+
+@media (max-width: 52rem) {
+  #side-nav { display: none; }
+
+  div.headertitle { padding: 1.25rem 1.5rem 0.5rem; }
+
+  .title { font-size: 1.625rem; }
+
+  .memproto { overflow-x: auto; }
+
+  // Member lists: the type over the name instead of beside it
+  table.memberdecls {
+    &, tbody, tr, td { display: block; width: auto; text-align: left; white-space: normal; }
+
+    td { padding: 0.15rem 0.75rem; border: 0 !important; }
+    td:has(> h2) { padding: 0; }
+    h2.groupheader { border: 0; }
+    td.memSeparator, td.memItemLeft:empty, td.mdescLeft { display: none; }
+    tr[class^="memitem"] { padding-top: 0.35rem; border-top: 1px solid var(--line); }
+    .memItemLeft, .memItemRight, .mdescRight { overflow-wrap: anywhere; }
+  }
+
+  #nav-path { overflow: hidden; }
+
+  #nav-path li.footer { display: none; }
+}
