@@ -1,4 +1,5 @@
-title: "Jinja2C++ project"
+title: "Jinja2Cpp"
+description: "Python's Jinja2 template engine for C++"
 url: "https://jinja2cpp.github.io"
 baseurl: ""
 
@@ -13,12 +14,11 @@ collections:
     output: true
     permalink: /1.x/:path:output_ext
 
-just_the_docs:
-  collections:
-    v1:
-      name: Jinja2C++ 1.x
-
 defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/preview.png   # the picture in link previews
   - scope:
       type: v1
     values:
@@ -33,17 +33,8 @@ exclude:
 # Default scheme; the header button switches between dark and light.
 color_scheme: dark
 
-aux_links:
-  "Jinja2C++ on GitHub":
-    - "https://github.com/jinja2cpp/Jinja2Cpp"
-
-# Footer "last modified" line, shown on pages that set `last_modified_date`
-last_edit_timestamp: true
-last_edit_time_format: "%b %e %Y at %I:%M %p"
-
 # Footer "Edit this page on GitHub" link
-gh_edit_link: true
-gh_edit_link_text: "Edit this page on GitHub."
+gh_edit_link_text: "Edit this page on GitHub"
 gh_edit_repository: "https://github.com/jinja2cpp/jinja2cpp.github.io"
 gh_edit_branch: "master"
 gh_edit_view_mode: "tree"

@@ -2,12 +2,12 @@
 layout: default
 title: Playground
 nav_order: 3
-description: "Try Jinja2C++ in the browser and compare its output with Python Jinja2"
+description: "Try Jinja2Cpp in the browser and compare its output with Python Jinja2"
 ---
 <link rel="stylesheet" href="{{ '/playground/playground.css' | relative_url }}">
 
 <h1>Playground</h1>
-<p>Jinja2C++ compiled to WebAssembly, built from master at
+<p>Jinja2Cpp compiled to WebAssembly, built from master at
 <a href="https://github.com/jinja2cpp/Jinja2Cpp/tree/{{ site.data.library.ref }}"><code>{{ site.data.library.short }}</code></a>.
 Templates are rendered in your browser and are not sent anywhere.</p>
 
@@ -40,10 +40,10 @@ Templates are rendered in your browser and are not sent anywhere.</p>
     <span class="pg-note">(loads Python into the page, about 10&nbsp;MB)</span>
   </p>
 
-  <p class="pg-note">The context is read as JSON. Jinja2C++ reads an integer beyond 64 bits there
+  <p class="pg-note">The context is read as JSON. Jinja2Cpp reads an integer beyond 64 bits there
   as a float, which Python does not.</p>
 
-  <h2 id="output">Jinja2C++</h2>
+  <h2 id="output">Jinja2Cpp</h2>
   <pre id="pg-cpp" class="pg-output" aria-live="polite">Loading…</pre>
 
   <div id="pg-python-box" hidden>

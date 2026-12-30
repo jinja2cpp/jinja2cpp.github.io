@@ -1,4 +1,4 @@
-// Runs the Jinja2C++ module off the page's thread, so that a template that takes too long can be
+// Runs the Jinja2Cpp module off the page's thread, so that a template that takes too long can be
 // stopped by ending the worker (playground.js).
 importScripts('wasm/jinja2cpp_playground.js');
 

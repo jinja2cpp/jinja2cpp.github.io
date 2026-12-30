@@ -1,7 +1,7 @@
 ---
 layout: prev_next_page
 title: "'include' and 'import'"
-parent: Jinja2C++ Usage
+parent: Jinja2Cpp Usage
 nav_order: 5
 ---
 {% raw %}

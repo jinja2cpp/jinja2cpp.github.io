@@ -118,7 +118,7 @@
         while (i < left.length && left[i] === right[i]) i += 1;
         text = `✗ Different output, first at character ${i + 1}.`;
       } else if (!a.ok && !b.ok) text = 'Both report an error; the wording may differ.';
-      else text = `✗ Only ${a.ok ? 'Python Jinja2' : 'Jinja2C++'} reports an error.`;
+      else text = `✗ Only ${a.ok ? 'Python Jinja2' : 'Jinja2Cpp'} reports an error.`;
     }
     $('verdict').textContent = text;
   }

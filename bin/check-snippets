@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile and run every C++ snippet of the 2.x pages against an installed Jinja2C++.
+"""Compile and run every C++ snippet of the 2.x pages against an installed Jinja2Cpp.
 
 Rules for the pages (index.md and docs/, not the frozen 1.x tree in _v1/):
 
@@ -140,7 +140,7 @@ def flags(prefix, nlohmann):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--prefix", required=True, help="install prefix of Jinja2C++")
+    ap.add_argument("--prefix", required=True, help="install prefix of Jinja2Cpp")
     ap.add_argument("--nlohmann-include", help="include directory of nlohmann/json")
     ap.add_argument("--cxx", default=os.environ.get("CXX", "c++"))
     ap.add_argument("--std", default="c++17")

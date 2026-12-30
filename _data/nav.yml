@@ -1,0 +1,50 @@
+# The page list on the left. v2 is shown on 2.x pages, v1 on the frozen 1.x pages.
+# A page that is not listed here can only be reached through links and the search.
+v2:
+  - title: Start
+    pages:
+      - { title: Getting started, url: /docs/getting_started.html }
+      - { title: Build and install, url: /docs/build_and_install.html }
+      - { title: Playground, url: /playground/ }
+  - title: Use it
+    pages:
+      - { title: Overview, url: /docs/usage }
+      - { title: Basic features, url: /docs/usage/basic.html }
+      - { title: Main statements, url: /docs/usage/main_statements.html }
+      - { title: Template inheritance, url: /docs/usage/extends_statement.html }
+      - { title: Macros, url: /docs/usage/macros.html }
+      - { title: Include and import, url: /docs/usage/include_import.html }
+      - { title: Your types and JSON, url: /docs/usage/reflection.html }
+      - { title: Your own functions, url: /docs/usage/ud_callables.html }
+      - { title: Error reporting, url: /docs/usage/error_reporting.html }
+  - title: Look it up
+    pages:
+      - { title: API reference, url: /docs/reference/ }
+      - { title: Jinja2 compatibility, url: /docs/j2_compatibility.html }
+      - { title: Comparison, url: /docs/comparison/ }
+  - title: Project
+    pages:
+      - { title: Changelog, url: /docs/download.html }
+      - { title: Roadmap, url: /docs/roadmap/ }
+v1:
+  - title: Start
+    pages:
+      - { title: Overview, url: /1.x/ }
+      - { title: Getting started, url: /1.x/docs/getting_started.html }
+      - { title: Build and install, url: /1.x/docs/build_and_install.html }
+  - title: Use it
+    pages:
+      - { title: Overview, url: /1.x/docs/usage }
+      - { title: Basic features, url: /1.x/docs/usage/basic.html }
+      - { title: Main statements, url: /1.x/docs/usage/main_statements.html }
+      - { title: Template inheritance, url: /1.x/docs/usage/extends_statement.html }
+      - { title: Macros, url: /1.x/docs/usage/macros.html }
+      - { title: Include and import, url: /1.x/docs/usage/include_import.html }
+      - { title: Your types and JSON, url: /1.x/docs/usage/reflection.html }
+      - { title: Your own functions, url: /1.x/docs/usage/ud_callables.html }
+      - { title: Error reporting, url: /1.x/docs/usage/error_reporting.html }
+  - title: Look it up
+    pages:
+      - { title: API reference, url: /1.x/docs/reference/ }
+      - { title: Jinja2 compatibility, url: /1.x/docs/j2_compatibility.html }
+      - { title: Changelog, url: /1.x/docs/download.html }

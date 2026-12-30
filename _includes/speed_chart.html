@@ -1,0 +1,30 @@
+{%- comment -%}
+  Render speed against the other engines, from _data/comparison.yml, which bin/sync-library-docs
+  reads out of the library's docs/comparison.md. With facts=true, the other results beside it.
+{%- endcomment -%}
+{%- assign c = site.data.comparison -%}
+{%- assign slowest = c.render | last -%}
+<section class="speed{% if include.facts %} speed-row{% endif %}">
+  <div>
+    <h2 id="render-speed">Faster on average than every engine we test</h2>
+    <p>Render time relative to Jinja2Cpp, shorter is faster.</p>
+    <dl class="bars">
+      <dt class="ours">Jinja2Cpp</dt><dd class="ours"><i style="--share: {{ 1.0 | divided_by: slowest.times | round: 4 }}"></i>1×</dd>
+      {%- for e in c.render %}
+      <dt>{{ e.engine }}</dt><dd><i style="--share: {{ e.times | divided_by: slowest.times | round: 4 }}"></i>{{ e.times }}×</dd>
+      {%- endfor %}
+    </dl>
+    <p class="speed-note">Geometric means, each over the cases that engine renders as Python does:
+      {% for e in c.render %}{{ e.cases }} for {{ e.engine }}{% unless forloop.last %}, {% endunless %}{% endfor %}.
+      Measured {{ c.measured | date: "%-d %B %Y" }}.
+      {%- if include.facts %} <a href="{{ '/docs/comparison/' | relative_url }}">All the numbers, and where we are slower</a>.{% endif %}</p>
+  </div>
+  {%- if include.facts %}
+  <dl class="facts">
+    <div><dt>{{ c.parity.same }} of {{ c.parity.cases }}</dt><dd>test templates render exactly as in Python Jinja2</dd></div>
+    <div><dt>{{ c.chat.same }} of {{ c.chat.cases }}</dt><dd>popular Hugging Face chat templates match transformers byte for byte</dd></div>
+    <div><dt>{{ c.robustness.failures }}</dt><dd>crashes, hangs or memory blow-ups on {{ c.robustness.inputs }} robustness inputs</dd></div>
+    <div><dt>{{ c.footprint.ours }} MiB</dt><dd>added to a static program; header-only engines add {{ c.footprint.rivals }}</dd></div>
+  </dl>
+  {%- endif %}
+</section>

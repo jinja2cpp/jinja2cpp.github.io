@@ -1,0 +1,17 @@
+{%- comment -%}
+  The gate of the home page: a shrine gate (jinja is Japanese for a shrine) that stands on two
+  curly braces and carries ++. Colours: "Logo and gate" in _sass/custom/custom.scss.
+{%- endcomment -%}
+<svg viewBox="0 0 600 430" aria-hidden="true" focusable="false">
+<circle class="gate-sun" cx="300" cy="270" r="118"/>
+<path class="gate-brace-shade" d="M212 118 C158 118 168 160 168 196 C168 240 160 258 120 262 C160 266 168 284 168 328 C168 364 158 408 212 408" transform="translate(9 0)" stroke-width="38"/>
+<path class="gate-brace" d="M212 118 C158 118 168 160 168 196 C168 240 160 258 120 262 C160 266 168 284 168 328 C168 364 158 408 212 408" stroke-width="38"/>
+<path class="gate-brace-shade" d="M388 118 C442 118 432 160 432 196 C432 240 440 258 480 262 C440 266 432 284 432 328 C432 364 442 408 388 408" transform="translate(9 0)" stroke-width="38"/>
+<path class="gate-brace" d="M388 118 C442 118 432 160 432 196 C432 240 440 258 480 262 C440 266 432 284 432 328 C432 364 442 408 388 408" stroke-width="38"/>
+<path class="gate-red" d="M112 160 L488 160 L488 194 L112 194 Z"/>
+<path class="gate-shade" d="M112 185 L488 185 L488 194 L112 194 Z"/>
+<path class="gate-red" d="M30 20 Q300 66 570 20 L556 76 Q300 110 44 76 Z"/>
+<path class="gate-shade" d="M40 62 Q300 98 560 62 L556 76 Q300 110 44 76 Z"/>
+<path class="gate-plaque" d="M236 84 L364 84 L364 170 L236 170 Z" stroke-width="8"/>
+<path class="gate-plus" d="M268 104 V150 M245 127 H291 M332 104 V150 M309 127 H355" stroke-width="13"/>
+</svg>

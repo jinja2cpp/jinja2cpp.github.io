@@ -1,7 +1,7 @@
 ---
 layout: prev_next_page
 title: "'extends' Statement"
-parent: Jinja2C++ Usage
+parent: Jinja2Cpp Usage
 nav_order: 3
 ---
 {% raw %}
@@ -177,5 +177,5 @@ The name after `extends` is any expression, so a template can choose its parent 
 (`{% extends layout %}`). Chains of any length work: a template can extend
 one that extends another. Jinja2's
 [template inheritance](https://jinja.palletsprojects.com/en/3.1.x/templates/#template-inheritance)
-describes the rest, which Jinja2C++ follows.
+describes the rest, which Jinja2Cpp follows.
 {% endraw %}

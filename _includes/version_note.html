@@ -1,0 +1,12 @@
+{%- comment -%} Needs version_info.html. {%- endcomment -%}
+<div class="version-note" role="note">
+  {%- if version_is_1x %}
+  This page is for 1.x (latest release 1.3.2). 2.0 is in development:
+  <a href="{{ version_other_url | relative_url }}">2.x documentation</a>,
+  <a href="https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md">migration guide</a>.
+  {%- elsif version_other_page %}
+  2.x is not released yet. On 1.3.2? <a href="{{ version_other_url | relative_url }}">Read this page for 1.x</a>.
+  {%- else %}
+  2.x is not released yet. On 1.3.2? <a href="{{ version_other_url | relative_url }}">Read the 1.x documentation</a>.
+  {%- endif %}
+</div>

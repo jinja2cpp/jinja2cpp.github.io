@@ -1,7 +1,7 @@
 ---
 layout: prev_next_page
 title: Macros
-parent: Jinja2C++ Usage
+parent: Jinja2Cpp Usage
 nav_order: 4
 ---
 {% raw %}
@@ -156,11 +156,11 @@ first, as in Jinja2. The `call` block can take arguments too: with
 `{% call(user) list_users(users) %}...{{ user.name }}...{% endcall %}`,
 the macro calls `caller(u)` once for each user. Jinja2's
 [documentation of macros](https://jinja.palletsprojects.com/en/3.1.x/templates/#macros) has
-the details, which Jinja2C++ follows.
+the details, which Jinja2Cpp follows.
 
 ## The 'applymacro' filter
 
-`applymacro` is a filter that exists only in Jinja2C++. It calls the macro named by its `macro`
+`applymacro` is a filter that exists only in Jinja2Cpp. It calls the macro named by its `macro`
 keyword with the filtered value as the first argument, which lets `map` apply a macro to every
 item of a list:
 
@@ -189,7 +189,7 @@ m_count; m_size, m_data
 ```
 
 In Python Jinja2 the same is written `{{ member('count') }}` or with a
-loop. The other filters that only Jinja2C++ has (`camelize`, `underscorize`, `escapecpp`,
+loop. The other filters that only Jinja2Cpp has (`camelize`, `underscorize`, `escapecpp`,
 `toyaml` and the prompt filters) are listed in the library's
 [docs/cpp-only-filters.md](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/docs/cpp-only-filters.md).
 {% endraw %}

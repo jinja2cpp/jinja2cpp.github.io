@@ -1,57 +1,73 @@
 ---
-layout: default
-title: Home
+layout: home
+title: "Python's Jinja2 templates in C++"
 nav_order: 1
-description: "Jinja2C++: the Jinja2 template engine for C++"
+description: "Python's Jinja2 template engine for C++: generated code, reports, web pages and LLM chat templates"
 permalink: /
 ---
+{% raw %}
+## Add it to your project
 
-<div align="center"><img width="200" alt="Jinja2C++ logo" src="https://avatars0.githubusercontent.com/u/49841676?s=200&v=4"></div>
+<div class="two">
+<div markdown="1">
 
-# Jinja2C++ 2.x
-{: .fs-9 }
+```cmake
+include(FetchContent)
+FetchContent_Declare(jinja2cpp
+  GIT_REPOSITORY https://github.com/jinja2cpp/Jinja2Cpp.git
+  GIT_TAG master)
+set(JINJA2CPP_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(jinja2cpp)
+target_link_libraries(my_app
+  PRIVATE jinja2cpp::jinja2cpp)
+```
 
-A C++17 implementation of the [Jinja2](https://jinja.palletsprojects.com/) template engine,
-for generated code, reports, web pages and LLM chat templates.
-{: .fs-6 .fw-300 }
+You need a C++17 compiler and CMake 3.23 or newer.
+[Build and install](/docs/build_and_install.html) has the other ways: an installed package,
+`pkg-config`, Conan and shared libraries.
 
-[Jinja2C++ on GitHub](https://github.com/jinja2cpp/Jinja2Cpp){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[1.x documentation]({{ "/1.x/" | relative_url }}){: .btn .fs-5 .mb-4 .mb-md-0 }
+</div>
+<div markdown="1">
 
----
+```cpp
+#include <jinja2cpp/template.h>
+#include <iostream>
 
-## Which version to read
+int main()
+{
+    jinja2::Template tpl;
+    if (auto loaded = tpl.Load("Hello, {{ name }}!"); !loaded)
+    {
+        std::cerr << loaded.error() << '\n';
+        return 1;
+    }
 
-| Version | State | Documentation |
-|:--------|:------|:--------------|
-| **2.x** | In development; 2.0 is not released yet | This part of the site: [getting started]({{ "/docs/getting_started.html" | relative_url }}), [usage]({{ "/docs/usage" | relative_url }}), [compatibility]({{ "/docs/j2_compatibility.html" | relative_url }}) and the [roadmap]({{ "/docs/roadmap/" | relative_url }}), checked against the library's master branch |
-| **1.x** | Latest release [1.3.2](https://github.com/jinja2cpp/Jinja2Cpp/releases/tag/1.3.2) | [1.x documentation]({{ "/1.x/" | relative_url }}), kept as it was for 1.3.2 |
+    auto text = tpl.RenderAsString({{"name", "Ann"}});
+    if (!text)
+    {
+        std::cerr << text.error() << '\n';
+        return 1;
+    }
+    std::cout << *text << '\n';
+}
+```
 
-The version selector at the top of every page switches to the same page in the other
-version.
+```text
+Hello, Ann!
+```
 
-Try it without installing anything: the [playground]({{ "/playground/" | relative_url }}) renders
-templates in your browser with Jinja2C++ and Python Jinja2 side by side.
+</div>
+</div>
 
-## What 2.0 brings
+## Which version to use
 
-- **The templates Python Jinja2 renders, rendered the same way.** Over 4,000 templates are
-  rendered by both engines on every pull request; the
-  [compatibility page]({{ "/docs/j2_compatibility.html" | relative_url }}) says what differs.
-- **Ready for templates your users write.** Limits on time, memory and output (turn them on with
-  `UntrustedSettings()`), a file loader that stays in its folder, and an optional sandbox policy.
-- **LLM chat templates.** Hugging Face chat templates render as `transformers` renders them,
-  with filters against prompt injection through special tokens.
-- **Errors you can act on.** Every load and render returns a result with a stable code, the
-  file, line and column, and Jinja2's message.
-- **Easy to embed.** C++17, no Boost in the core, output to any container, your structs and JSON
-  documents as template data, and, as options, a C API, integers of any size (with
-  Boost.Multiprecision) and a Python module.
-- **Fast.** Faster than Python Jinja2 on the library's benchmarks, checked on every pull request.
+| Version | State | Read |
+|:--------|:------|:-----|
+| **2.x** | In development, 2.0 is not released yet | [Getting started](/docs/getting_started.html), and the [roadmap](/docs/roadmap/) for what is left before the release |
+| **1.x** | Latest release: [1.3.2](https://github.com/jinja2cpp/Jinja2Cpp/releases/tag/1.3.2) | [1.x documentation](/1.x/), kept as it was for 1.3.2 |
 
-## What changes for 1.x users
-
-2.0 changes some behaviour and API on purpose: values print as Python prints them, `None`
-and undefined differ, and it requires C++17 and CMake 3.23 or newer. The [changelog]({{ "/docs/download.html" | relative_url }})
-names the changes, and the [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md)
-says how to move a 1.x project. The [roadmap]({{ "/docs/roadmap/" | relative_url }}) says what is left before 2.0 is tagged.
+2.0 changes some behaviour and API on purpose. For example, values print as Python prints them,
+and `None` and undefined differ. The [changelog](/docs/download.html) names the changes, and the
+[migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md) says how to
+move a 1.x project.
+{% endraw %}

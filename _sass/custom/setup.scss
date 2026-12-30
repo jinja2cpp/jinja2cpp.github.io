@@ -1,0 +1,22 @@
+// Fonts are served from this site (assets/fonts/, SIL Open Font License); the Latin subset only.
+$body-font-family: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+$mono-font-family: "JetBrains Mono", "SFMono-Regular", menlo, consolas, monospace;
+$border-radius: 6px;
+
+@each $weight in (400, 500, 700, 900) {
+  @font-face {
+    font-family: "Zen Kaku Gothic New";
+    font-weight: $weight;
+    font-display: swap;
+    src: url("/assets/fonts/zen-kaku-gothic-new-latin-#{$weight}-normal.woff2") format("woff2");
+  }
+}
+
+@each $weight in (400, 700) {
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-weight: $weight;
+    font-display: swap;
+    src: url("/assets/fonts/jetbrains-mono-latin-#{$weight}-normal.woff2") format("woff2");
+  }
+}

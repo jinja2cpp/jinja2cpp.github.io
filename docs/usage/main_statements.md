@@ -1,7 +1,7 @@
 ---
 layout: prev_next_page
 title: "Main statements"
-parent: Jinja2C++ Usage
+parent: Jinja2Cpp Usage
 nav_order: 2
 ---
 {% raw %}
@@ -17,7 +17,7 @@ nav_order: 2
 The statements work as in Python Jinja2; its
 [template designer documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/#list-of-control-structures)
 describes each in full. The examples below are whole programs that this site compiles and runs
-against Jinja2C++; the output under each is what they print.
+against Jinja2Cpp; the output under each is what they print.
 
 ## 'if'
 

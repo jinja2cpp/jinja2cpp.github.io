@@ -2,7 +2,7 @@
 layout: default
 title: Getting Started
 nav_order: 2
-description: "How to add Jinja2C++ 2.x to a project and render a first template"
+description: "How to add Jinja2Cpp 2.x to a project and render a first template"
 ---
 {% raw %}
 # Getting started
@@ -14,7 +14,7 @@ description: "How to add Jinja2C++ 2.x to a project and render a first template"
 1. TOC
 {:toc}
 
-## Get Jinja2C++
+## Get Jinja2Cpp {#get-jinja2c}
 
 2.0 is not released yet: build it from the [master branch](https://github.com/jinja2cpp/Jinja2Cpp).
 You need CMake 3.23 or newer and a C++17 compiler. Either build and install it:
@@ -141,7 +141,7 @@ own filters and tests.
 
 ## Where next
 
-- [Usage](usage.html): the template language as Jinja2C++ runs it, and the C++ API around it.
+- [Usage](usage.html): the template language as Jinja2Cpp runs it, and the C++ API around it.
 - [Jinja2 compatibility](j2_compatibility.html): what renders as in Python Jinja2, and what does not.
 - Coming from 1.x: the library's [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md)
   lists every change, and `scripts/jinja2cpp_migrate.py` renames the deprecated names in your code.
