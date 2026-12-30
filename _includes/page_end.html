@@ -1,6 +1,6 @@
 <div class="page-end">
-  {%- if page.collection != "v1" and content contains "language-cpp" %}
-  <p>The C++ examples on this page are compiled and run by this site's CI against commit
+  {%- if page.collection != "v1" and content contains "language-cpp" or page.parent == "Examples" %}
+  <p>The examples on this page are run by this site's CI against commit
   <a href="https://github.com/jinja2cpp/Jinja2Cpp/commit/{{ site.data.library.ref }}">{{ site.data.library.short }}</a> ({{ site.data.library.date }}).</p>
   {%- endif %}
   <p><a href="{{ site.gh_edit_repository }}/{{ site.gh_edit_view_mode }}/{{ site.gh_edit_branch }}/{{ page.path }}">{{ site.gh_edit_link_text }}</a></p>

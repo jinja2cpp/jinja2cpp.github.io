@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Compile and run every C++ snippet of the 2.x pages against an installed Jinja2Cpp.
+"""Run every code example of the 2.x pages against an installed Jinja2Cpp.
 
 Rules for the pages (index.md and docs/, not the frozen 1.x tree in _v1/):
 
 - A ```cpp block is a whole program (it has `int main`). It is compiled with -Wall -Wextra
   -Werror against the library at the commit pinned in _data/library.yml, and run.
-- The first ```text block after it, before the next ```cpp block or heading, is its expected
+- A ```python, ```go or ```c block is a whole program too. It runs with the Python module, with
+  the library's Go package, or linked to the C API (as strict C89).
+- The first ```text block after a program, before the next program or heading, is its expected
   output: stdout must match it exactly (trailing whitespace at the end aside).
+- A ```sh block runs, in an empty directory with the jinja2cpp tool on its PATH, only when such a
+  ```text block follows it. The others show how to install something and are not run.
 - No other spelling (```c++, ```cxx) is allowed for C++ on a 2.x page, so that no C++ block
   escapes the check. Templates on their own go in ```jinja blocks, CMake in ```cmake.
 - A ```jinja block whose first line is a comment naming a file ({# name.j2 #}) shows a template
@@ -17,7 +21,10 @@ Rules for the pages (index.md and docs/, not the frozen 1.x tree in _v1/):
   other tag named endraw is in between (Liquid ends a raw block at the first such tag, even
   inside a code block or a string). Links on such a page cannot use Liquid.
 
-Usage: bin/check-snippets --prefix <install prefix> [--nlohmann-include DIR] [--keep DIR] [files]
+Usage: bin/check-snippets --prefix <install prefix> [--nlohmann-include DIR] [--python-path DIR]
+           [--go-package DIR] [--cli FILE] [--only cpp,c] [--keep DIR] [files]
+
+A language whose option is missing fails the check; --only names the languages to check instead.
 """
 
 import argparse
@@ -32,6 +39,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FENCE = re.compile(r"^(```+)\s*([A-Za-z0-9_+-]*)\s*$")
 CPP_ALIASES = {"c++", "cxx", "cc", "C++", "CPP"}
+PROGRAMS = {"cpp": r"\bint\s+main\s*\(", "c": r"\bint\s+main\s*\(", "go": r"^func main\(\)", "python": ""}
 
 
 def pages(args_files):
@@ -99,7 +107,7 @@ def raw_errors(path):
 
 
 def snippets(path):
-    """Return a list of (line, source, expected_output_or_None) and a list of errors."""
+    """Return a list of (language, line, source, expected_output_or_None) and a list of errors."""
     found, errors = [], raw_errors(path)
     current = None
     all_blocks = list(blocks(path))
@@ -116,39 +124,103 @@ def snippets(path):
         if info in CPP_ALIASES:
             errors.append(f"{rel(path)}:{line}: C++ block marked '{info}': mark it 'cpp' so that it is checked")
             continue
-        if info == "cpp":
-            if not re.search(r"\bint\s+main\s*\(", text):
-                errors.append(f"{rel(path)}:{line}: cpp block without int main(): every C++ block is a whole program")
+        if info in PROGRAMS:
+            if not re.search(PROGRAMS[info], text, re.M):
+                errors.append(f"{rel(path)}:{line}: {info} block without main: every {info} block is a whole program")
                 continue
-            current = [line, text, None]
+            current = [info, line, text, None]
             found.append(current)
-        elif info == "text" and current is not None and current[2] is None:
-            current[2] = text
+        elif info == "sh":
+            current = [info, line, text, None]
+            found.append(current)
+        elif info == "text" and current is not None:
+            current[3] = text
             current = None
+    found = [s for s in found if s[0] != "sh" or s[3] is not None]
     return [tuple(s) for s in found], errors
 
 
-def flags(prefix, nlohmann):
+def pkg_config(prefix, *args):
     env = dict(os.environ)
     pc = [str(pathlib.Path(prefix) / d / "pkgconfig") for d in ("lib", "lib64", "share")]
     env["PKG_CONFIG_PATH"] = os.pathsep.join(pc + [env.get("PKG_CONFIG_PATH", "")])
-    out = subprocess.run(["pkg-config", "--static", "--cflags", "--libs", "jinja2cpp"],
-                         env=env, check=True, capture_output=True, text=True).stdout
-    extra = ["-I" + nlohmann] if nlohmann else []
-    return shlex.split(out), extra
+    out = subprocess.run(["pkg-config", *args], env=env, check=True, capture_output=True, text=True).stdout
+    return shlex.split(out), env
+
+
+class Unusable(Exception):
+    """An example cannot be run: an option is missing, or it does not compile."""
+
+
+def build(cmd, **kwargs):
+    built = subprocess.run(cmd, capture_output=True, text=True, **kwargs)
+    if built.returncode != 0:
+        raise Unusable(f"does not compile\n{built.stderr}")
+
+
+def prepare(args, lang, source, home):
+    """Compile the example in the empty directory `home`; return the command and environment that run it."""
+    env = dict(os.environ)
+    if lang == "cpp":
+        (home / "main.cpp").write_text(source, encoding="utf-8")
+        cmd = [args.cxx, f"-std={args.std}", "-Wall", "-Wextra", "-Werror", "-o", str(home / "main"), str(home / "main.cpp")]
+        if "jinja2cpp/binding/nlohmann_json.h" in source:
+            if not args.nlohmann_include:
+                raise Unusable("needs --nlohmann-include")
+            cmd.append("-I" + args.nlohmann_include)
+        build(cmd + pkg_config(args.prefix, "--static", "--cflags", "--libs", "jinja2cpp")[0])
+        return [str(home / "main")], env
+    if lang == "c":
+        (home / "main.c").write_text(source, encoding="utf-8")
+        libflags, _ = pkg_config(args.prefix, "--cflags", "--libs", "jinja2cpp-c")
+        libdir, _ = pkg_config(args.prefix, "--variable=libdir", "jinja2cpp-c")
+        build([args.cc, "-std=c89", "-pedantic", "-Wall", "-Wextra", "-Werror", "-o", str(home / "main"),
+               str(home / "main.c"), *libflags, "-Wl,-rpath," + libdir[0]])
+        return [str(home / "main")], env
+    if lang == "go":
+        if not args.go_package:
+            raise Unusable("needs --go-package")
+        package = "github.com/jinja2cpp/Jinja2Cpp/bindings/go"
+        (home / "main.go").write_text(source, encoding="utf-8")
+        (home / "go.mod").write_text(f"module example\n\ngo 1.22\n\nrequire {package} v0.0.0\n\n"
+                                     f"replace {package} => {pathlib.Path(args.go_package).resolve()}\n", encoding="utf-8")
+        libdir, env = pkg_config(args.prefix, "--variable=libdir", "jinja2cpp-c")
+        env["CGO_LDFLAGS"] = "-Wl,-rpath," + libdir[0]
+        build(["go", "vet", "."], cwd=home, env=env)
+        build(["go", "build", "-o", "main", "."], cwd=home, env=env)
+        return [str(home / "main")], env
+    if lang == "python":
+        if not args.python_path:
+            raise Unusable("needs --python-path")
+        (home / "main.py").write_text(source, encoding="utf-8")
+        env["PYTHONPATH"] = str(pathlib.Path(args.python_path).resolve())
+        env["JINJA2CPP_FALLBACK"] = "never"  # an example must not pass because Jinja2 did the work
+        return [args.python, str(home / "main.py")], env
+    if not args.cli:
+        raise Unusable("needs --cli")
+    env["PATH"] = str(pathlib.Path(args.cli).resolve().parent) + os.pathsep + env["PATH"]
+    return ["bash", "-e", "-c", source], env
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--prefix", required=True, help="install prefix of Jinja2Cpp")
     ap.add_argument("--nlohmann-include", help="include directory of nlohmann/json")
+    ap.add_argument("--python-path", help="directory that holds the built jinja2cpp Python package")
+    ap.add_argument("--go-package", help="the library's bindings/go directory")
+    ap.add_argument("--cli", help="the built jinja2cpp command-line tool")
+    ap.add_argument("--only", help="check these languages only, such as cpp,c")
+    ap.add_argument("--cc", default=os.environ.get("CC", "cc"))
+    ap.add_argument("--python", default=sys.executable)
     ap.add_argument("--cxx", default=os.environ.get("CXX", "c++"))
     ap.add_argument("--std", default="c++17")
     ap.add_argument("--keep", help="write the sources and binaries here")
     ap.add_argument("files", nargs="*")
     args = ap.parse_args()
 
-    libflags, nlohmann = flags(args.prefix, args.nlohmann_include)
+    only = set(args.only.split(",")) if args.only else {*PROGRAMS, "sh"}
+    if only - {*PROGRAMS, "sh"}:
+        ap.error("--only takes " + ", ".join([*PROGRAMS, "sh"]))
     work = pathlib.Path(args.keep) if args.keep else pathlib.Path(tempfile.mkdtemp(prefix="snippets-"))
     work.mkdir(parents=True, exist_ok=True)
 
@@ -157,25 +229,19 @@ def main():
         found, errors = snippets(page)
         failures += errors
         rel_page = rel(page)
-        for line, source, expected in found:
+        for lang, line, source, expected in found:
+            if lang not in only:
+                continue
             count += 1
             where = f"{rel_page}:{line}"
-            stem = re.sub(r"[^A-Za-z0-9]+", "_", f"{rel_page.with_suffix('')}_{line}")
-            src = work / f"{stem}.cpp"
-            exe = work / stem
-            src.write_text(source, encoding="utf-8")
-            cmd = [args.cxx, f"-std={args.std}", "-Wall", "-Wextra", "-Werror", "-o", str(exe), str(src)]
-            if "jinja2cpp/binding/nlohmann_json.h" in source:
-                if not nlohmann:
-                    failures.append(f"{where}: needs --nlohmann-include")
-                    continue
-                cmd += nlohmann
-            cmd += libflags
-            built = subprocess.run(cmd, capture_output=True, text=True)
-            if built.returncode != 0:
-                failures.append(f"{where}: does not compile\n{built.stderr}")
+            home = work / re.sub(r"[^A-Za-z0-9]+", "_", f"{rel_page.with_suffix('')}_{line}")
+            home.mkdir(exist_ok=True)
+            try:
+                cmd, env = prepare(args, lang, source, home)
+            except Unusable as e:
+                failures.append(f"{where}: {e}")
                 continue
-            ran = subprocess.run([str(exe)], capture_output=True, text=True, timeout=60)
+            ran = subprocess.run(cmd, cwd=home, env=env, capture_output=True, text=True, timeout=60)
             if ran.returncode != 0:
                 failures.append(f"{where}: exits with {ran.returncode}\n{ran.stdout}{ran.stderr}")
                 continue
@@ -183,11 +249,11 @@ def main():
                 failures.append(f"{where}: output differs\n--- page\n{expected.rstrip()}\n--- program\n{ran.stdout.rstrip()}")
                 continue
             status = "ok" if expected is not None else "ok (no output shown)"
-            print(f"{where}: {status}")
+            print(f"{where}: {lang} {status}")
 
     for f in failures:
         print(f"FAIL {f}", file=sys.stderr)
-    print(f"{count} snippets, {len(failures)} failures")
+    print(f"{count} examples, {len(failures)} failures")
     return 1 if failures or count == 0 else 0
 
 

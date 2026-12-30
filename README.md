@@ -65,7 +65,8 @@ The `2.x snippets` workflow builds the library at that commit and runs:
 - `bin/check-snippets`: every ```` ```cpp ```` block on a 2.x page is a whole program; it is
   compiled with `-Wall -Wextra -Werror` and run, and the first ```` ```text ```` block after it
   must be its output. C++ marked any other way (```` ```c++ ````) is refused, so no example
-  escapes the check. A page whose code shows template tags is wrapped in one `{% raw %}` block;
+  escapes the check. The ```` ```python ````, ```` ```go ```` and ```` ```c ```` blocks are programs
+  too, and a ```` ```sh ```` block runs when a ```` ```text ```` block follows it. A page whose code shows template tags is wrapped in one `{% raw %}` block;
   the script's header has the rules.
 - `bin/sync-library-docs --check`: pages copied from the library (the roadmap and the comparison)
   match it, and so do the numbers of the home page, `_data/comparison.yml`.
@@ -73,9 +74,12 @@ The `2.x snippets` workflow builds the library at that commit and runs:
 Locally, build and install the library at the pinned commit, then:
 
 ```sh
-bin/check-snippets --prefix <install folder> --nlohmann-include <nlohmann/json>/include
+bin/check-snippets --prefix <install folder> --nlohmann-include <nlohmann/json>/include --only cpp
 bin/sync-library-docs --source <Jinja2Cpp checkout>      # after moving the pin
 ```
+
+The other languages need the C API, the command-line tool and the Python module; the workflow shows
+how to build them and which options to pass.
 
 To move the pin, edit `_data/library.yml`, run `bin/sync-library-docs` and fix what
 `bin/check-snippets` reports. Pages name the pinned commit in their footer.

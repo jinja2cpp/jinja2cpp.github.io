@@ -1,8 +1,8 @@
 name: 2.x snippets
 
-# Every C++ example on a 2.x page is a whole program: build Jinja2Cpp at the commit pinned in
-# _data/library.yml, then compile and run each example and compare its output with the page
-# (bin/check-snippets). Also check that the pages copied from the library are current.
+# Every example on a 2.x page is a whole program, in C++, C, Go, Python or shell: build Jinja2Cpp at
+# the commit pinned in _data/library.yml with its C API, command-line tool and Python module, then
+# run each example and compare its output with the page (bin/check-snippets). Also check that the pages copied from the library are current.
 
 on:
   pull_request:
@@ -54,8 +54,19 @@ jobs:
           # STRICT_WARNINGS=OFF: GCC 15 of this image fails the library's -Werror build
           # (Jinja2Cpp task 0681); drop it once that task is done. The examples keep -Werror.
           cmake -S library -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DJINJA2CPP_BUILD_TESTS=OFF \
-            -DJINJA2CPP_STRICT_WARNINGS=OFF
+            -DJINJA2CPP_STRICT_WARNINGS=OFF -DJINJA2CPP_BUILD_C_API=ON -DJINJA2CPP_BUILD_CLI=ON \
+            -DJINJA2CPP_PIC=ON -DJINJA2CPP_TLS_INITIAL_EXEC=ON
           cmake --build "$RUNNER_TEMP/build" --parallel
           cmake --install "$RUNNER_TEMP/build" --prefix "$RUNNER_TEMP/jinja2cpp"
-      - name: Compile and run the snippets
-        run: bin/check-snippets --prefix "$RUNNER_TEMP/jinja2cpp" --nlohmann-include nlohmann_json/include
+      - name: Build the Python module against it
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install markupsafe==3.0.4 "$(grep -o 'nanobind==[0-9.]*' library/pyproject.toml | head -1)"
+          cmake -S library/python -B "$RUNNER_TEMP/module" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/jinja2cpp" -DPython_EXECUTABLE="$RUNNER_TEMP/venv/bin/python"
+          cmake --build "$RUNNER_TEMP/module" --parallel
+      - name: Run the examples
+        run: |
+          bin/check-snippets --prefix "$RUNNER_TEMP/jinja2cpp" --nlohmann-include nlohmann_json/include \
+            --python "$RUNNER_TEMP/venv/bin/python" --python-path "$RUNNER_TEMP/module" \
+            --go-package library/bindings/go --cli "$RUNNER_TEMP/build/tools/cli/jinja2cpp"

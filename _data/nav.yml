@@ -17,6 +17,14 @@ v2:
       - { title: Your types and JSON, url: /docs/usage/reflection.html }
       - { title: Your own functions, url: /docs/usage/ud_callables.html }
       - { title: Error reporting, url: /docs/usage/error_reporting.html }
+  - title: Examples
+    pages:
+      - { title: Overview, url: /docs/examples }
+      - { title: Prompts for language models, url: /docs/examples/llm_prompts.html }
+      - { title: From Python, url: /docs/examples/python.html }
+      - { title: From Go and C, url: /docs/examples/go_and_c.html }
+      - { title: Templates your users write, url: /docs/examples/untrusted_templates.html }
+      - { title: On the command line, url: /docs/examples/command_line.html }
   - title: Look it up
     pages:
       - { title: API reference, url: /docs/reference/ }
