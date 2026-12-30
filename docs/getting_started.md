@@ -142,6 +142,7 @@ own filters and tests.
 ## Where next
 
 - [Usage](usage.html): the template language as Jinja2Cpp runs it, and the C++ API around it.
+- [Examples](examples): prompts for language models, Python, Go and C, and the command line.
 - [Jinja2 compatibility](j2_compatibility.html): what renders as in Python Jinja2, and what does not.
 - Coming from 1.x: the library's [migration guide](https://github.com/jinja2cpp/Jinja2Cpp/blob/master/MIGRATION.md)
   lists every change, and `scripts/jinja2cpp_migrate.py` renames the deprecated names in your code.

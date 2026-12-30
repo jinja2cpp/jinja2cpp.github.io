@@ -255,6 +255,8 @@ body {
   &.language-jinja::before { content: "Template"; }
   &.language-json::before { content: "JSON"; }
   &.language-python::before { content: "Python"; }
+  &.language-go::before { content: "Go"; }
+  &.language-c::before { content: "C"; }
   &.language-text::before { content: "Output"; }
 
   div.highlight {
@@ -518,4 +520,10 @@ body {
 
 @media print {
   .top, .side-nav, .page-toc, .bottom { display: none; }
+}
+
+// Without this the font draws <| and |> of special tokens, and <<, as one sign
+code, pre, .hero {
+  font-variant-ligatures: none;
+  tab-size: 4;
 }

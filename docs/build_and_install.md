@@ -143,6 +143,7 @@ callbacks) and the shared library `jinja2cpp_c`, which has an ABI version of its
 component `jinja2cpp::c` (`find_package(jinja2cpp REQUIRED COMPONENTS c)`) or use
 `pkg-config jinja2cpp-c`. The library has a sample binding for
 [Go](https://github.com/jinja2cpp/Jinja2Cpp/tree/master/bindings/go).
+[From Go and C](examples/go_and_c.html) and [From Python](examples/python.html) show programs.
 
 ## Build options
 
