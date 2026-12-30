@@ -1,9 +1,14 @@
-// The site's own behaviour. The search and the copy buttons are just-the-docs'.
+// The site's own behaviour, on the documentation pages and in the API reference. The search and the
+// copy buttons are just-the-docs' or Doxygen's.
 (function () {
+  // The theme is a stylesheet: just-the-docs-dark.css or -light.css, reference-dark.css or -light.css
+  const styles = document.querySelector('link[href$="-dark.css"], link[href$="-light.css"]');
+  const isLight = () => styles.getAttribute('href').endsWith('-light.css');
+
   // Theme button: names the theme it switches to
   const toggle = document.querySelector('.theme-toggle');
   function label() {
-    const light = jtd.getTheme() === 'light';
+    const light = isLight();
     toggle.querySelector('span').textContent = light ? 'Dark' : 'Light';
     toggle.setAttribute('aria-label', light ? 'Dark theme' : 'Light theme');
     toggle.querySelector('.to-light').style.display = light ? 'none' : '';
@@ -12,8 +17,8 @@
   label();
   toggle.hidden = false;
   toggle.addEventListener('click', function () {
-    const theme = jtd.getTheme() === 'light' ? 'dark' : 'light';
-    jtd.setTheme(theme);
+    const theme = isLight() ? 'dark' : 'light';
+    styles.setAttribute('href', styles.getAttribute('href').replace(/-(dark|light)\.css$/, '-' + theme + '.css'));
     try { localStorage.setItem('theme', theme); } catch (e) {}
     label();
   });

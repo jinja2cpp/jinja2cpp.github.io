@@ -1,6 +1,6 @@
-{%- comment -%} Needs version_info.html. The menu and theme buttons work through assets/js/site.js. {%- endcomment -%}
+{%- comment -%} Needs version_info.html. bin/build-reference copies the header of /docs/reference/ into the API reference, which has a search of its own. The menu and theme buttons work through assets/js/site.js. {%- endcomment -%}
 {%- if version_is_1x -%}{%- assign docs_url = "/1.x/docs/getting_started.html" -%}{%- else -%}{%- assign docs_url = "/docs/getting_started.html" -%}{%- endif -%}
-<header class="top" id="top">
+<header class="top">
   <div class="wrap">
     <a class="brand" href="{{ '/' | relative_url }}">{% include mark.svg %}Jinja2Cpp</a>
     <nav class="top-links" aria-label="Site">
@@ -9,7 +9,9 @@
       <a href="{{ '/docs/comparison/' | relative_url }}"{% if page.url == "/docs/comparison/" %} aria-current="page"{% endif %}>Comparison</a>
       <a href="https://github.com/jinja2cpp/Jinja2Cpp">GitHub</a>
     </nav>
+    {%- unless page.generated_reference %}
     {% include components/search_header.html %}
+    {%- endunless %}
     <details class="version">
       <summary class="control"><span class="sr-only">Version: </span>{% if version_is_1x %}1.x (1.3.2){% else %}2.x, in development{% endif %}</summary>
       <ul>

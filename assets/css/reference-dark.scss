@@ -1,0 +1,8 @@
+---
+# The dark theme of the API reference. Doxygen's own stylesheets are loaded before it.
+---
+@import "color_schemes/dark";
+@import "custom/setup";
+@import "site/tokens";
+@import "site/header";
+@import "site/reference";

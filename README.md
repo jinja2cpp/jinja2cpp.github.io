@@ -33,6 +33,10 @@ them is ours:
   `preview.png` (the picture in link previews) are drawn from it.
 - `assets/fonts/`: Zen Kaku Gothic New and JetBrains Mono, Latin subset, from the `@fontsource`
   npm packages, under the SIL Open Font License next to them.
+- The API reference is Doxygen's output with the same header and colours. `bin/build-reference`
+  copies the header from the page Jekyll renders at `docs/reference/` into `doxygen/header.html`;
+  the styles are `_sass/site/_reference.scss` over Doxygen's own. `_sass/site/` holds what both
+  kinds of pages share.
 
 The project's name is written Jinja2Cpp. The frozen 1.x pages keep the name they were written with.
 
