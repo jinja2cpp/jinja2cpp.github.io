@@ -6,7 +6,7 @@ description: "Powerful text template engine for your C++ project!"
 permalink: /1.x/
 ---
 
-<div align="center"><img width="200" alt="Jinja2C++ logo" src="https://avatars0.githubusercontent.com/u/49841676?s=200&v=4"></div>
+<div align="center"><img width="200" alt="Jinja2C++ logo" src="/assets/images/logo-1.x.png"></div>
 
 ---
 
