@@ -31,6 +31,7 @@ them is ours:
 - `_includes/gate.svg` is the gate of the home page, `_includes/mark.svg` the logo in the header.
   `assets/images/logo.svg` is the same logo as a file; `favicon.ico`, `apple-touch-icon.png` and
   `preview.png` (the picture in link previews) are drawn from it.
+  `logo-1.x.png` is the old logo, kept for the home page of the 1.x documentation.
 - `assets/fonts/`: Zen Kaku Gothic New and JetBrains Mono, Latin subset, from the `@fontsource`
   npm packages, under the SIL Open Font License next to them.
 - The API reference is Doxygen's output with the same header and colours. `bin/build-reference`
